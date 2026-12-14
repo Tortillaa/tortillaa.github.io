@@ -76,7 +76,6 @@ export const projectMeta: ProjectMeta[] = [
       { label: { es: 'Idiomas', en: 'Languages' }, value: 'ES · EN' },
       { label: { es: 'Hosting', en: 'Hosting' }, value: 'GitHub Pages' },
     ],
-    featured: true,
   },
   {
     slug: 'prz-skills',
@@ -119,5 +118,6 @@ export const projectMeta: ProjectMeta[] = [
       { label: { es: 'Datos', en: 'Data' }, value: 'Parquet · CSV' },
       { label: { es: 'Licencia', en: 'License' }, value: 'MIT' },
     ],
+    featured: true,
   },
 ];
