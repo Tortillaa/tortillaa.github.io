@@ -99,4 +99,25 @@ export const projectMeta: ProjectMeta[] = [
       { label: { es: 'Licencia', en: 'License' }, value: 'MIT' },
     ],
   },
+  {
+    slug: 'prz-mcp',
+    repo: 'prz-mcp',
+    tags: ['ia', 'datos'],
+    stage: 'master',
+    stack: 'Python · DuckDB · MCP',
+    summary: {
+      es: 'Pequeño servidor MCP para trastear con la tecnología: deja que un agente de IA consulte ficheros Parquet y CSV con SQL de solo lectura.',
+      en: 'A small MCP server for tinkering with the technology: it lets an AI agent query Parquet and CSV files with read-only SQL.',
+    },
+    description: {
+      es: 'Un servidor MCP pequeño para trastear con esta tecnología. Expone ficheros Parquet y CSV locales como tablas de DuckDB para que un agente como Claude Code las explore (list_tables, describe_table, sample_rows) y lance consultas SQL de solo lectura con query. Lo probé con los datos abiertos de uso de Bicing de Barcelona: el agente escribió su propio SQL para encontrar las horas punta y los huecos en los datos. Un guard rechaza todo lo que no sea un SELECT y el servidor no puede acceder a ficheros de fuera de la carpeta de datos ni a la red.',
+      en: 'A small MCP server for tinkering with the technology. It exposes local Parquet and CSV files as DuckDB tables so an agent like Claude Code can explore them (list_tables, describe_table, sample_rows) and run read-only SQL with query. I tried it on Barcelona’s open Bicing usage data: the agent wrote its own SQL to find the peak hours and the gaps in the data. A guard rejects anything that is not a SELECT, and the server cannot reach files outside the data folder or the network.',
+    },
+    facts: [
+      { label: { es: 'Stack', en: 'Stack' }, value: 'Python ≥3.11 · DuckDB' },
+      { label: { es: 'Herramientas', en: 'Tools' }, value: '4' },
+      { label: { es: 'Datos', en: 'Data' }, value: 'Parquet · CSV' },
+      { label: { es: 'Licencia', en: 'License' }, value: 'MIT' },
+    ],
+  },
 ];
