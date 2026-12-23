@@ -1,4 +1,5 @@
 ---
+import ProjectTile from './ProjectTile.astro';
 import type { Project } from '../lib/projects';
 import { defaultCover } from '../data/projects';
 import { href, projectUrl, tr, ui, type Lang } from '../lib/i18n';
@@ -24,16 +25,13 @@ const items = await Promise.all(
 );
 ---
 
-{/* Cada casilla enlaza a su ficha; con JavaScript, el clic abre antes la vista ampliada. */}
-<div class="pgrid" data-pgrid>
+{/* El nombre enlaza a la ficha; con JavaScript, la portada abre la vista ampliada. */}
+<div class="pgrid">
   {
-    items.map((p, i) => (
-      <a class="pgrid-tile rise" href={p.page} style={`animation-delay: ${(i * 0.08).toFixed(2)}s`} data-tile>
-        <div class="cover" style={`view-transition-name: cover-${p.slug}`} data-cover>
-          <img class="cover-img" src={p.cover.src} alt="" width="1200" height="900" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
-        </div>
-        <h2 class="t-h3">{p.repo}</h2>
-      </a>
+    projects.map((project, i) => (
+      <div class="rise" style={`animation-delay: ${(i * 0.08).toFixed(2)}s`}>
+        <ProjectTile project={project} lang={lang} heading="h2" expand eager={i < 2} />
+      </div>
     ))
   }
 </div>
@@ -42,8 +40,9 @@ const items = await Promise.all(
   <div class="pview-veil" data-veil></div>
   <div class="wrap pview-inner">
     <div class="pview-bar">
-      <button class="pview-btn pview-close" type="button" aria-label={t.close} data-close>
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l10 10M11 1L1 11"></path></svg>
+      <button class="menu-close" type="button" data-close>
+        {ui[lang].close}
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l10 10M11 1L1 11"></path></svg>
       </button>
     </div>
     <div class="pview-body">
@@ -102,48 +101,83 @@ const items = await Promise.all(
     return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})`;
   };
 
-  const open = (i: number) => {
+  const open = (i: number, animate = true) => {
     show(i);
     view.showModal();
     view.scrollTop = 0;
-    if (reduce.matches) return;
+    if (reduce.matches || !animate) return;
     coverOf(panels[current]).animate([{ transform: fromTile() }, { transform: 'none' }], { duration: 420, easing });
     veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing });
   };
 
   const close = async () => {
-    if (closing) return;
-    if (!reduce.matches) {
-      closing = true;
-      view.classList.add('is-closing');
-      const options: KeyframeAnimationOptions = { duration: 320, easing, fill: 'forwards' };
-      const animations = [
-        coverOf(panels[current]).animate([{ transform: 'none' }, { transform: fromTile() }], options),
-        veil.animate([{ opacity: 1 }, { opacity: 0 }], options),
-      ];
-      await Promise.allSettled(animations.map((a) => a.finished));
+    if (closing || !view.open) return;
+    if (reduce.matches) {
       view.close();
-      animations.forEach((a) => a.cancel());
-      view.classList.remove('is-closing');
-      closing = false;
-    } else {
-      view.close();
+      return;
     }
-    nameCover(current, false);
-    tiles[current].focus({ preventScroll: true });
+    closing = true;
+    view.classList.add('is-closing');
+    const options: KeyframeAnimationOptions = { duration: 320, easing, fill: 'forwards' };
+    const animations = [
+      coverOf(panels[current]).animate([{ transform: 'none' }, { transform: fromTile() }], options),
+      veil.animate([{ opacity: 1 }, { opacity: 0 }], options),
+    ];
+    await Promise.allSettled(animations.map((a) => a.finished));
+    view.close();
+    animations.forEach((a) => a.cancel());
+    view.classList.remove('is-closing');
+    closing = false;
+    // «Adelante» pulsado mientras se cerraba.
+    const next = opened();
+    if (next !== undefined) open(next);
   };
+
+  // La vista abierta es una entrada del historial: «Atrás» la cierra en vez de salir de la página,
+  // y al volver desde la ficha se encuentra como estaba.
+  const opened = (): number | undefined => {
+    const i = history.state?.pview;
+    return typeof i === 'number' && i < tiles.length ? i : undefined;
+  };
+  let leaving = false;
+  const leave = () => {
+    if (leaving || opened() === undefined) return;
+    leaving = true;
+    history.back();
+  };
+  addEventListener('popstate', () => {
+    leaving = false;
+    const i = opened();
+    if (i === undefined) close();
+    else if (!view.open) open(i);
+  });
 
   tiles.forEach((tile, i) =>
     tile.addEventListener('click', (e) => {
       // Abrir en otra pestaña o ventana sigue yendo a la ficha.
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      if (view.open) return;
+      history.pushState({ pview: i }, '');
       open(i);
     }),
   );
-  view.querySelector('[data-close]')!.addEventListener('click', close);
+  view.querySelector('[data-close]')!.addEventListener('click', leave);
+  // Clic en el espacio vacío, fuera de la portada y del texto.
+  view.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.pview-cover, .pview-info, [data-close]')) leave();
+  });
   view.addEventListener('cancel', (e) => {
     e.preventDefault();
-    close();
+    leave();
   });
+  // También cubre los cierres que decide el navegador (p. ej. Escape dos veces seguidas).
+  view.addEventListener('close', () => {
+    nameCover(current, false);
+    tiles[current].focus({ preventScroll: true });
+    if (!closing) leave();
+  });
+
+  const restored = opened();
+  if (restored !== undefined) open(restored, false);
 </script>

@@ -22,9 +22,9 @@ const rows = timeline.map((row, i) =>
     const stage = row[s] ? stageById(row[s]!) : undefined;
     // Hueco antes de la primera etapa: línea discontinua; después de la última: sin línea.
     const gap = i < first[s] ? 'is-pre' : i > last[s] ? 'is-post' : '';
-    // Tras la última etapa, la línea sigue discontinua hasta los intereses: en escritorio desde
-    // la de estudios; en móvil, donde las dos se funden, desde la profesional.
-    const end = i === last[s] ? (s === 0 ? 'is-next-d' : 'is-last is-next-m') : '';
+    // Tras la última etapa, cada línea sigue discontinua: el presente no es un final. En móvil, donde
+    // las dos se funden, solo desde la profesional.
+    const end = i === last[s] ? (s === 0 ? 'is-next-d' : 'is-next-d is-next-m') : '';
     return { stage, gap, end };
   }),
 );

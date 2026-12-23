@@ -1,0 +1,41 @@
+---
+import type { Project } from '../lib/projects';
+import { defaultCover } from '../data/projects';
+import { href, projectUrl, tr, ui, type Lang } from '../lib/i18n';
+import { imageSrc } from '../lib/images';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  /** Nivel del título según la página. */
+  heading: 'h2' | 'h3';
+  /** La portada abre la vista ampliada (rejilla de Proyectos) en vez de ir a la ficha. */
+  expand?: boolean;
+  eager?: boolean;
+}
+
+const { project, lang, heading: Heading, expand = false, eager = false } = Astro.props;
+const page = projectUrl(lang, project.slug);
+const first = project.images?.[0];
+const cover = first ? await imageSrc(tr(first.src, lang)) : href(defaultCover);
+const summary = project.summary[lang];
+---
+
+{/* El nombre lleva siempre a la ficha. Sin JavaScript, la portada también. */}
+<article class="pgrid-tile">
+  <a
+    class="pgrid-cover"
+    href={page}
+    aria-label={expand ? `${ui[lang].projects.expand} ${project.repo}` : undefined}
+    aria-haspopup={expand ? 'dialog' : undefined}
+    aria-hidden={expand ? undefined : 'true'}
+    tabindex={expand ? undefined : -1}
+    data-tile={expand}
+  >
+    <div class="cover" style={`view-transition-name: cover-${project.slug}`} data-cover>
+      <img class="cover-img" src={cover} alt="" width="1200" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </div>
+  </a>
+  <Heading class="t-h3"><a class="pgrid-name" href={page}>{project.repo}</a></Heading>
+  {summary && <p class="t-body muted">{summary}</p>}
+</article>

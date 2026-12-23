@@ -7,15 +7,16 @@ export const profile = {
   /** Ubicación completa: sale en Contacto y en el pie. */
   location: { es: 'Barcelona, España', en: 'Barcelona, Spain' } as Localized,
   avatar: '/images/avatar.jpg',
-  // `role`, `intro`, `openTo` y `skills` no salen ahora en ninguna página; se conservan por si vuelven.
-  role: 'Data Engineer · AI Engineer',
+  // `intro`, `openTo` y `skills` no salen ahora en ninguna página; se conservan por si vuelven.
+  /** Sale en el titular del inicio. Si cambia, revisar también los títulos y descripciones de `src/lib/i18n.ts`. */
+  role: 'Data Engineer',
   intro: {
     es: 'Uno software y análisis de datos para crear tecnología útil, desde Barcelona.',
     en: 'I bridge software and data analysis to build useful technology, from Barcelona.',
   } as Localized,
   /** Lo que hago ahora: sale en el inicio. */
   now: {
-    work: { es: 'Data Engineer en Foxize', en: 'Data Engineer at Foxize' } as Localized,
+    work: { es: 'Ahora en Foxize', en: 'Now at Foxize' } as Localized,
     study: { es: 'Máster en IA y Big Data en Monlau', en: 'Master’s in AI & Big Data at Monlau' } as Localized,
   },
   /** Tecnologías principales: salen en el inicio. */
@@ -52,7 +53,7 @@ export const skills: { label: Localized; items: string | Localized }[] = [
 ];
 
 export const spokenLanguages: { name: Localized; level: Localized }[] = [
-  { name: { es: 'Español', en: 'Spanish' }, level: { es: 'Nativo', en: 'Native' } },
-  { name: { es: 'Catalán', en: 'Catalan' }, level: { es: 'Nativo', en: 'Native' } },
+  { name: { es: 'Español', en: 'Spanish' }, level: { es: 'nativo', en: 'native' } },
+  { name: { es: 'Catalán', en: 'Catalan' }, level: { es: 'nativo', en: 'native' } },
   { name: { es: 'Inglés', en: 'English' }, level: { es: 'First Certificate', en: 'First Certificate' } },
 ];

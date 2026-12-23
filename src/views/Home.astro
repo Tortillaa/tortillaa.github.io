@@ -16,13 +16,13 @@ const t = ui[lang].home;
 <Base lang={lang} page="home" title={t.title} alt={pageUrl(other(lang), 'home')}>
   <section class="wrap say rise">
     <img class="photo say-photo" src={href(profile.avatar)} alt={profile.name} width="96" height="96" />
-    <h1 class="t-display say-lines">
-      <span>{t.iam} {profile.name}, Data Engineer</span>
-      <span>
+    <div class="t-display say-lines">
+      <h1>{t.iam} {profile.name}, {profile.role}</h1>
+      <p>
         {t.see} <a class="say-link" href={pageUrl(lang, 'projects')}>{t.projects}</a>{' '}
         {t.or} <a class="say-link" href={pageUrl(lang, 'journey')}>{t.journey}</a>
-      </span>
-    </h1>
+      </p>
+    </div>
     <ul class="facts t-lead muted">
       <li>
         <span class="dot blink" aria-hidden="true"></span>
@@ -39,4 +39,7 @@ const t = ui[lang].home;
     </ul>
   </section>
   <FeaturedProjects lang={lang} />
+  <p class="wrap section t-h2">
+    {t.ask} <a class="say-link home-talk" href={pageUrl(lang, 'contact')}>{t.talk}</a>
+  </p>
 </Base>

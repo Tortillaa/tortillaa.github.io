@@ -107,7 +107,7 @@ export const stages: Stage[] = [
   {
     id: 'data-engineer',
     track: 'work',
-    period: { es: 'Ahora', en: 'Now' },
+    period: { es: 'Empleo', en: 'Job' },
     title: { es: 'Data Engineer', en: 'Data Engineer' },
     place: { es: 'Foxize · Barcelona, híbrido', en: 'Foxize · Barcelona, hybrid' },
     text: {

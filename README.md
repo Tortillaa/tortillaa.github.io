@@ -2,7 +2,7 @@
 
 **[tortillaa.github.io](https://tortillaa.github.io/)**
 
-The portfolio of Aitor Pérez, Data Engineer and AI Engineer in Barcelona. My public GitHub repos take centre stage, and a separate page tells the story behind them as two parallel timelines: education and work. Available in Spanish and English.
+The portfolio of Aitor Pérez, Data Engineer in Barcelona. My public GitHub repos take centre stage, and a separate page tells the story behind them as two parallel timelines: education and work. Available in Spanish and English.
 
 ## Stack
 

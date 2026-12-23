@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
    Sistema de diseño
-   Tipo     12 · 14 · 16 · 20 · 28 · 44 · 72   (mono 12/14 solo para datos)
+   Tipo     12 · 14 · 16 · 20 · 28 · 44 · 40–72 fluido   (mono 12/14 solo para datos)
    Espacio  4 · 8 · 16 · 24 · 32 · 48 · 64 · 96 · 128
    Rejilla  12 columnas · separación 24 · margen 48 (16 en móvil) · máx. 1440
    Color    tinta #111 · secundario #6B6B6B · línea #E5E5E5 · superficie #F4F4F4
@@ -116,18 +116,13 @@ ol {
   column-gap: var(--gutter);
   row-gap: 48px;
 }
-.s3 { grid-column: span 3; }
-.s4 { grid-column: span 4; }
 .s5 { grid-column: span 5; }
 .s6 { grid-column: span 6; }
 .s7 { grid-column: span 7; }
-.s8 { grid-column: span 8; }
-.s9 { grid-column: span 9; }
-.s12 { grid-column: 1 / -1; }
 
 /* ═════════════ Tipo: siete tamaños, nada más ═════════════ */
 .t-display {
-  font-size: 72px;
+  font-size: clamp(40px, 5.6vw, 72px);
   line-height: 1;
   font-weight: 500;
   letter-spacing: -0.04em;
@@ -518,6 +513,11 @@ main:has(> .say) {
   gap: 32px;
   line-height: 1.15;
 }
+.say-lines > * {
+  font: inherit;
+  letter-spacing: inherit;
+  text-wrap: balance;
+}
 .say-link {
   color: var(--ink);
   white-space: nowrap;
@@ -530,6 +530,9 @@ main:has(> .say) {
 }
 .say-link:hover {
   text-decoration-color: var(--ink);
+}
+.home-talk {
+  text-underline-offset: 6px;
 }
 .say-arrow {
   display: inline-block;
@@ -612,9 +615,20 @@ main:has(> .say) {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  text-align: center;
+}
+.pgrid-cover {
+  display: block;
+}
+.pgrid-name {
   text-decoration: none;
-  color: var(--ink);
+}
+.pgrid-name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.projects-title {
+  margin-bottom: 48px;
 }
 .pgrid-tile .t-h3 {
   overflow-wrap: anywhere;
@@ -628,14 +642,10 @@ main:has(> .say) {
   flex-direction: column;
   gap: 32px;
 }
-.featured .pgrid-tile {
-  text-align: left;
-}
 .projects-note {
   margin-top: 64px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
-  text-align: center;
 }
 
 html:has(.pview[open]) {
@@ -670,22 +680,8 @@ html:has(.pview[open]) {
 .pview-bar {
   min-height: 72px;
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-}
-.pview-btn {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-}
-.pview-close {
-  margin-left: -14px;
-  color: var(--live);
 }
 .pview-body {
   flex: 1;
@@ -708,12 +704,12 @@ html:has(.pview[open]) {
   transform-origin: 0 0;
 }
 .pview-info {
-  max-width: 560px;
+  width: 100%;
+  max-width: 800px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
-  text-align: center;
 }
 .pview-info > * {
   animation: rise 0.4s var(--ease) both;
@@ -722,7 +718,6 @@ html:has(.pview[open]) {
   margin-top: 12px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 16px;
 }
 /* Con ancho de sobra, portada y texto van en paralelo: la altura no obliga a encoger la portada */
@@ -738,11 +733,6 @@ html:has(.pview[open]) {
   .pview-info {
     flex: 0 1 400px;
     min-width: 0;
-    align-items: flex-start;
-    text-align: left;
-  }
-  .pview-actions {
-    justify-content: flex-start;
   }
 }
 .pview.is-closing :is(.pview-info, .pview-bar) {
@@ -850,7 +840,7 @@ html:has(.pview[open]) {
 .tl-ev.is-post {
   border-left-color: transparent;
 }
-/* Después del presente: la línea sigue, discontinua, hasta los intereses */
+/* Después del presente: la línea sigue, discontinua */
 .tl-ev.is-next-d {
   border-left: 1px dashed #bdbdbd;
 }
@@ -905,6 +895,7 @@ html:has(.pview[open]) {
 }
 .tl-bullets {
   padding-left: 20px;
+  list-style: square;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -959,9 +950,9 @@ html:has(.pview[open]) {
     opacity: 0.15;
   }
 }
-/* Solo parpadea el punto de «Data Engineer en Foxize», en el inicio */
+/* Solo parpadea el punto de «Ahora en Foxize», en el inicio: tres veces (< 5 s) y se queda fijo */
 .blink {
-  animation: live 1.6s ease-in-out infinite;
+  animation: live 1.6s ease-in-out 3;
 }
 
 /* Trayectoria: cada etapa aparece al llegar a ella */
@@ -1008,9 +999,6 @@ html:has(.pview[open]) {
   .g12 > * {
     grid-column: 1 / -1 !important;
   }
-  .t-display {
-    font-size: 44px;
-  }
   .t-h1 {
     font-size: 28px;
     line-height: 1.1;
@@ -1052,7 +1040,6 @@ html:has(.pview[open]) {
     text-underline-offset: 6px;
   }
 
-
   .m-hide {
     display: none !important;
   }
@@ -1082,23 +1069,15 @@ html:has(.pview[open]) {
   .tl-ev.is-next-m {
     border-left: 1px dashed #bdbdbd;
   }
-  .tl-ev.is-next-m::before {
-    display: none;
-  }
   .page-top {
     padding-top: 24px;
   }
   .pgrid {
-    gap: 32px 16px;
-  }
-  .pgrid-tile .t-h3 {
-    font-size: 14px;
-  }
-  .featured .pgrid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
   }
-  .featured .pgrid-tile .t-h3 {
-    font-size: 20px;
+  .projects-title {
+    margin-bottom: 24px;
   }
   .pview-cover {
     width: 100%;
