@@ -469,6 +469,7 @@ ol {
 }
 .footer-inner {
   min-height: 72px;
+  padding-block: 14px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
