@@ -42,8 +42,8 @@ export const ui = {
       now: 'Trabajo',
       studies: 'Estudios',
       featured: 'Proyectos destacados',
-      more: 'Hay más de donde salieron estos.',
-      all: 'Ver todos los proyectos',
+      all: 'Ver todos',
+      allLabel: 'Ver todos los proyectos',
     },
     projects: {
       title: 'Proyectos · Aitor Pérez',
@@ -102,8 +102,8 @@ export const ui = {
       now: 'Work',
       studies: 'Education',
       featured: 'Featured projects',
-      more: 'There’s more where these came from.',
-      all: 'See all projects',
+      all: 'See all',
+      allLabel: 'See all projects',
     },
     projects: {
       title: 'Projects · Aitor Pérez',

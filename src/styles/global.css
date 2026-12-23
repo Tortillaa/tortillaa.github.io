@@ -504,12 +504,12 @@ main:has(> .say) {
   padding-top: 48px;
   padding-bottom: 96px;
 }
-/* Inicio: la frase llena la primera pantalla. Abajo solo asoma el título de los destacados (52 px),
+/* Inicio: la frase llena la primera pantalla. Abajo solo asoma el título de los destacados (64 px),
    para que se note que la página sigue; 73 px es la cabecera. */
 .say-full {
   flex: none;
-  min-height: calc(100vh - 73px - 52px);
-  min-height: calc(100svh - 73px - 52px);
+  min-height: calc(100vh - 73px - 64px);
+  min-height: calc(100svh - 73px - 64px);
   padding-block: 48px;
 }
 .say-lines {
@@ -642,8 +642,14 @@ main:has(> .say) {
   flex-direction: column;
   gap: 32px;
 }
-.featured > h2 {
-  font-weight: 400;
+.featured-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.featured-head .link {
+  flex: none;
 }
 .projects-note {
   margin-top: 64px;

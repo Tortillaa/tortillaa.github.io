@@ -13,11 +13,11 @@ const projects = (await getProjects()).filter((p) => p.featured);
 ---
 
 <section class="wrap section featured" aria-labelledby="featured-title">
-  <h2 class="t-small muted" id="featured-title">{t.featured}</h2>
+  <div class="featured-head">
+    <h2 class="t-h2" id="featured-title">{t.featured}</h2>
+    <a class="link link-tap" href={pageUrl(lang, 'projects')} aria-label={t.allLabel}>{t.all}</a>
+  </div>
   <div class="pgrid">
     {projects.map((project) => <ProjectTile project={project} lang={lang} heading="h3" />)}
   </div>
-  <p class="t-small muted">
-    {t.more} <a class="link" href={pageUrl(lang, 'projects')}>{t.all}</a>
-  </p>
 </section>
