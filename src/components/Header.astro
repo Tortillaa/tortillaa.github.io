@@ -13,11 +13,10 @@ interface Props {
 const { lang, page, alt } = Astro.props;
 const t = ui[lang];
 const pages: PageId[] = ['home', 'projects', 'journey', 'contact'];
-const items = pages.map((id, i) => ({
+const items = pages.map((id) => ({
   id,
   url: pageUrl(lang, id),
   label: t.nav[id],
-  num: String(i + 1).padStart(2, '0'),
   current: id === page,
 }));
 ---
@@ -65,9 +64,7 @@ const items = pages.map((id, i) => ({
     {
       items.map((i) => (
         <a href={i.url} aria-current={i.current ? 'page' : undefined}>
-          <span class="menu-num">{i.num}</span>
-          <span class="menu-label">{i.label}</span>
-          {i.current && <span class="menu-current" aria-hidden="true" />}
+          {i.label}
         </a>
       ))
     }
