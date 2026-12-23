@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import FactIcon from '../components/FactIcon.astro';
 import FeaturedProjects from '../components/FeaturedProjects.astro';
 import { profile } from '../data/profile';
-import { href, other, pageUrl, tr, ui, type Lang } from '../lib/i18n';
+import { other, pageUrl, tr, ui, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -15,7 +15,6 @@ const t = ui[lang].home;
 
 <Base lang={lang} page="home" title={t.title} alt={pageUrl(other(lang), 'home')}>
   <section class="wrap say">
-    <img class="photo say-photo" src={href(profile.avatar)} alt={profile.name} width="96" height="96" />
     <div class="t-display say-lines">
       <h1>{t.iam} {profile.name}, {profile.role}</h1>
       <p>

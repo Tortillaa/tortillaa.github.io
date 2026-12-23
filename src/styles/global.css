@@ -485,13 +485,6 @@ ol {
 }
 
 /* ═════════════ Inicio y Contacto ═════════════ */
-.photo {
-  filter: grayscale(1) contrast(1.05);
-  transition: filter var(--fast) ease;
-}
-.photo:hover {
-  filter: none;
-}
 /* Frases grandes con enlaces dentro (Inicio y Contacto), centradas en la pantalla */
 main:has(> .say) {
   display: flex;
@@ -505,11 +498,6 @@ main:has(> .say) {
   gap: 48px;
   padding-top: 48px;
   padding-bottom: 96px;
-}
-.say-photo {
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
 }
 .say-lines {
   display: flex;
@@ -626,9 +614,6 @@ main:has(> .say) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-}
-.projects-title {
-  margin-bottom: 48px;
 }
 .pgrid-tile .t-h3 {
   overflow-wrap: anywhere;
@@ -1022,10 +1007,6 @@ html:has(.pview[open]) {
     padding-top: 24px;
     padding-bottom: 64px;
   }
-  .say-photo {
-    width: 72px;
-    height: 72px;
-  }
   .say-lines {
     gap: 24px;
     line-height: 1.25;
@@ -1069,9 +1050,6 @@ html:has(.pview[open]) {
   .pgrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
-  }
-  .projects-title {
-    margin-bottom: 24px;
   }
   .pview-cover {
     width: 100%;

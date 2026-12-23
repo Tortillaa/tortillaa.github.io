@@ -6,6 +6,7 @@ export const profile = {
   nick: 'Tortillaa',
   /** Ubicación completa: sale en Contacto y en el pie. */
   location: { es: 'Barcelona, España', en: 'Barcelona, Spain' } as Localized,
+  /** No sale en ninguna página: es la imagen al compartir un enlace de la web. */
   avatar: '/images/avatar.jpg',
   // `intro`, `openTo` y `skills` no salen ahora en ninguna página; se conservan por si vuelven.
   /** Sale en el titular del inicio. Si cambia, revisar también los títulos y descripciones de `src/lib/i18n.ts`. */
