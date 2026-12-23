@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import { getProjects } from '../lib/projects';
-import { profile } from '../data/profile';
 import { other, pageUrl, ui, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -18,8 +17,5 @@ const projects = await getProjects();
   <section class="wrap section page-top">
     <h1 class="sr-only">{t.heading}</h1>
     <ProjectGrid projects={projects} lang={lang} heading="h2" eager />
-    <p class="t-small muted projects-note">
-      {t.lead} <a class="link" href={profile.links.github.url} target="_blank" rel="noopener noreferrer">{t.github}</a>
-    </p>
   </section>
 </Base>

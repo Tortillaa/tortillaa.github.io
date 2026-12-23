@@ -50,8 +50,6 @@ export const ui = {
     projects: {
       title: 'Proyectos · Aitor Pérez',
       heading: 'Proyectos',
-      lead: 'Cada proyecto es un repositorio público, con su código y su historia.',
-      github: 'Sigue mi actividad en GitHub',
     },
     project: {
       repo: 'Ver en GitHub',
@@ -105,8 +103,6 @@ export const ui = {
     projects: {
       title: 'Projects · Aitor Pérez',
       heading: 'Projects',
-      lead: 'Every project is a public repository, with its code and its history.',
-      github: 'Follow my activity on GitHub',
     },
     project: {
       repo: 'View on GitHub',
