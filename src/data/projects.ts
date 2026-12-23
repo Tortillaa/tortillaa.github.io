@@ -4,9 +4,9 @@ import type { Tag } from './chapters';
 /** Portada de los proyectos que aún no tienen capturas. */
 export const defaultCover = '/images/projects/default.svg';
 
-/** Una captura del proyecto: ruta dentro de `public/` y texto alternativo en los dos idiomas. */
+/** Una captura del proyecto: ruta dentro de `public/` (una sola o una por idioma) y texto alternativo. */
 export interface ProjectImage {
-  src: string;
+  src: string | Localized;
   alt: Localized;
 }
 
@@ -30,15 +30,19 @@ export interface ProjectMeta {
   description: Localized;
   facts: { label: Localized; value: string }[];
   why?: Localized;
+  /** Sale en el inicio. */
+  featured?: boolean;
 }
 
 // Las portadas de los proyectos van siempre en inglés, también en la web en español. Por eso factory, skills
-// y mcp usan una copia local traducida en vez de la de su repo. La de la propia web se queda en español.
+// y mcp usan una copia local traducida en vez de la de su repo. La de la propia web
+// es una captura del inicio, una por idioma: hay que rehacerla cuando cambie el diseño.
 // Proyectos con ficha propia. Un repo público con el topic `portfolio` que no esté aquí
 // también aparece en la web, con su descripción de GitHub y una portada genérica.
 export const projectMeta: ProjectMeta[] = [
   {
     slug: 'prz-factory',
+    featured: true,
     repo: 'prz-factory',
     images: [{ src: '/images/projects/prz-factory/cover.png', alt: { es: 'Portada de prz-factory', en: 'prz-factory cover' } }],
     tags: ['ia', 'desarrollo'],
@@ -61,6 +65,12 @@ export const projectMeta: ProjectMeta[] = [
   {
     slug: 'tortillaa-github-io',
     repo: 'tortillaa.github.io',
+    images: [
+      {
+        src: { es: '/images/projects/tortillaa-github-io/cover-es.png', en: '/images/projects/tortillaa-github-io/cover-en.png' },
+        alt: { es: 'Inicio de tortillaa.github.io', en: 'tortillaa.github.io home page' },
+      },
+    ],
     tags: ['desarrollo'],
     stage: 'desarrollo',
     stack: 'Astro · GitHub Pages',
@@ -102,6 +112,7 @@ export const projectMeta: ProjectMeta[] = [
   },
   {
     slug: 'prz-mcp',
+    featured: true,
     repo: 'prz-mcp',
     images: [{ src: '/images/projects/prz-mcp/cover.png', alt: { es: 'Portada de prz-mcp', en: 'prz-mcp cover' } }],
     tags: ['ia', 'datos'],

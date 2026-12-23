@@ -524,7 +524,8 @@ main:has(> .say) {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 10px;
-  text-decoration-color: #bdbdbd;
+  /* El subrayado es lo único que distingue el enlace: necesita contraste (≥ 3:1) */
+  text-decoration-color: var(--muted);
   transition: text-decoration-color 0.2s ease;
 }
 .say-link:hover {
@@ -621,6 +622,15 @@ main:has(> .say) {
 .pgrid-tile:hover .cover-img {
   transform: scale(1.03);
 }
+/* Destacados del inicio: enlazan directamente a la ficha */
+.featured {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.featured .pgrid-tile {
+  text-align: left;
+}
 .projects-note {
   margin-top: 64px;
   padding-top: 24px;
@@ -691,8 +701,10 @@ html:has(.pview[open]) {
   align-items: center;
   gap: 32px;
 }
+/* Nunca más pequeña que en la rejilla, donde cada casilla ocupa algo menos del 50 % */
 .pview-cover {
-  width: min(100%, 800px, max(280px, calc((100dvh - 420px) * 4 / 3)));
+  flex: none;
+  width: min(100%, 800px, max(50%, calc((100dvh - 420px) * 4 / 3)));
   transform-origin: 0 0;
 }
 .pview-info {
@@ -712,6 +724,26 @@ html:has(.pview[open]) {
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
+}
+/* Con ancho de sobra, portada y texto van en paralelo: la altura no obliga a encoger la portada */
+@media (min-width: 900px), (min-width: 740px) and (orientation: landscape) {
+  .pview-panel {
+    flex-direction: row;
+    justify-content: center;
+    gap: 48px;
+  }
+  .pview-cover {
+    width: min(100% - 328px, max(50%, calc((100dvh - 120px) * 4 / 3)));
+  }
+  .pview-info {
+    flex: 0 1 400px;
+    min-width: 0;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .pview-actions {
+    justify-content: flex-start;
+  }
 }
 .pview.is-closing :is(.pview-info, .pview-bar) {
   visibility: hidden;
@@ -953,6 +985,17 @@ html:has(.pview[open]) {
   }
 }
 
+/* ═════════════ Cabecera compacta (≤ 767 px): por debajo, el menú completo no cabe ═════════════ */
+@media (max-width: 767px) {
+  .hdr-nav,
+  .site-header .lang-toggle {
+    display: none;
+  }
+  .hdr-menu-btn {
+    display: inline-flex;
+  }
+}
+
 /* ═════════════ Móvil (≤ 640 px) ═════════════ */
 @media (max-width: 640px) {
   :root {
@@ -988,13 +1031,6 @@ html:has(.pview[open]) {
     padding-bottom: 64px;
   }
 
-  .hdr-nav,
-  .site-header .lang-toggle {
-    display: none;
-  }
-  .hdr-menu-btn {
-    display: inline-flex;
-  }
   .menu-label {
     font-size: 36px;
   }
@@ -1057,6 +1093,12 @@ html:has(.pview[open]) {
   }
   .pgrid-tile .t-h3 {
     font-size: 14px;
+  }
+  .featured .pgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .featured .pgrid-tile .t-h3 {
+    font-size: 20px;
   }
   .pview-cover {
     width: 100%;

@@ -1,7 +1,7 @@
 ---
 import type { Project } from '../lib/projects';
 import { defaultCover } from '../data/projects';
-import { href, projectUrl, ui, type Lang } from '../lib/i18n';
+import { href, projectUrl, tr, ui, type Lang } from '../lib/i18n';
 import { imageSrc } from '../lib/images';
 
 interface Props {
@@ -18,7 +18,7 @@ const items = await Promise.all(
     return {
       ...project,
       page: projectUrl(lang, project.slug),
-      cover: { src: first ? await imageSrc(first.src) : href(defaultCover), alt: first ? first.alt[lang] : '' },
+      cover: { src: first ? await imageSrc(tr(first.src, lang)) : href(defaultCover), alt: first ? first.alt[lang] : '' },
     };
   }),
 );

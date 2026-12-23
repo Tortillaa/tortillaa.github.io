@@ -18,6 +18,8 @@ export const profile = {
     work: { es: 'Data Engineer en Foxize', en: 'Data Engineer at Foxize' } as Localized,
     study: { es: 'Máster en IA y Big Data en Monlau', en: 'Master’s in AI & Big Data at Monlau' } as Localized,
   },
+  /** Tecnologías principales: salen en el inicio. */
+  stack: 'Python · SQL · ETL · Pandas · Docker',
   openTo: {
     es: 'Proyectos de automatización con IA y de datos, construidos con tecnologías nuevas.',
     en: 'AI automation and data projects, built with new technologies.',

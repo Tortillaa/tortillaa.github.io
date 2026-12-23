@@ -1,0 +1,34 @@
+---
+import { defaultCover } from '../data/projects';
+import { href, projectUrl, tr, ui, type Lang } from '../lib/i18n';
+import { imageSrc } from '../lib/images';
+import { getProjects } from '../lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const items = await Promise.all(
+  (await getProjects())
+    .filter((p) => p.featured)
+    .map(async (p) => ({ ...p, cover: p.images?.[0] ? await imageSrc(tr(p.images[0].src, lang)) : href(defaultCover) })),
+);
+---
+
+<section class="wrap section featured" aria-labelledby="featured-title">
+  <h2 class="t-h2" id="featured-title">{ui[lang].home.featured}</h2>
+  <div class="pgrid">
+    {
+      items.map((p) => (
+        <a class="pgrid-tile" href={projectUrl(lang, p.slug)}>
+          <div class="cover" style={`view-transition-name: cover-${p.slug}`}>
+            <img class="cover-img" src={p.cover} alt="" width="1200" height="900" loading="lazy" decoding="async" />
+          </div>
+          <h3 class="t-h3">{p.repo}</h3>
+          <p class="t-body muted">{p.summary[lang]}</p>
+        </a>
+      ))
+    }
+  </div>
+</section>

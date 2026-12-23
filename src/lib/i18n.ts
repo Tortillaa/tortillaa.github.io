@@ -41,6 +41,8 @@ export const ui = {
       journey: 'trayectoria',
       now: 'Ahora',
       studies: 'Estudios',
+      stack: 'Tecnologías',
+      featured: 'Proyectos destacados',
     },
     projects: {
       title: 'Proyectos · Aitor Pérez',
@@ -98,6 +100,8 @@ export const ui = {
       journey: 'journey',
       now: 'Now',
       studies: 'Education',
+      stack: 'Technologies',
+      featured: 'Featured projects',
     },
     projects: {
       title: 'Projects · Aitor Pérez',
