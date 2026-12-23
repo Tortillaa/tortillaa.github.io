@@ -18,7 +18,8 @@ export const profile = {
   /** Lo que hago ahora: sale en el inicio. */
   now: {
     work: { es: 'Trabajando en Foxize', en: 'Working at Foxize' } as Localized,
-    study: { es: 'Máster en IA y Big Data en Monlau', en: 'Master’s in AI & Big Data at Monlau' } as Localized,
+    study: { es: 'Estudiando en Monlau', en: 'Studying at Monlau' } as Localized,
+    degree: { es: 'Máster en IA y Big Data', en: 'Master’s in AI & Big Data' } as Localized,
   },
   openTo: {
     es: 'Proyectos de automatización con IA y de datos, construidos con tecnologías nuevas.',

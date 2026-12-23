@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import FactIcon from '../components/FactIcon.astro';
 import FeaturedProjects from '../components/FeaturedProjects.astro';
 import { profile } from '../data/profile';
 import { other, pageUrl, tr, ui, type Lang } from '../lib/i18n';
@@ -22,14 +21,14 @@ const t = ui[lang].home;
         {t.or} <a class="say-link" href={pageUrl(lang, 'journey')}>{t.journey}</a>
       </p>
     </div>
-    <ul class="facts t-lead muted">
-      <li class="fact-live">
+    <ul class="tags t-lead">
+      <li class="tag tag-live">
         <span class="dot blink" aria-hidden="true"></span>
-        <span><span class="sr-only">{t.now}: </span>{tr(profile.now.work, lang)}</span>
+        <span>{tr(profile.now.work, lang)}</span>
       </li>
-      <li>
-        <FactIcon name="study" />
-        <span><span class="sr-only">{t.studies}: </span>{tr(profile.now.study, lang)}</span>
+      <li class="tag">
+        <span>{tr(profile.now.study, lang)}</span>
+        <span class="tag-more">{tr(profile.now.degree, lang)}</span>
       </li>
     </ul>
   </section>
