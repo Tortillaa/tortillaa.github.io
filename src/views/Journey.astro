@@ -16,15 +16,22 @@ const trackName = { studies: t.studies, work: t.work };
 const sides = [0, 1] as const;
 const first = sides.map((s) => timeline.findIndex((row) => row[s]));
 const last = sides.map((s) => timeline.reduce((k, row, i) => (row[s] ? i : k), -1));
+// Si la última etapa de una línea es la actual, la línea llega hasta la última fila: hoy.
+const ongoing = sides.map((s) => stageById(timeline[last[s]][s]!)?.present);
+const today = timeline.length - 1;
+// En móvil las dos líneas se funden: su última etapa es la última de la última fila.
+const lastSide = timeline[today][1] ? 1 : 0;
 
 const rows = timeline.map((row, i) =>
   sides.map((s) => {
     const stage = row[s] ? stageById(row[s]!) : undefined;
     // Hueco antes de la primera etapa: línea discontinua; después de la última: sin línea.
-    const gap = i < first[s] ? 'is-pre' : i > last[s] ? 'is-post' : '';
-    // Tras la última etapa, cada línea sigue discontinua: el presente no es un final. En móvil, donde
-    // las dos se funden, solo desde la profesional.
-    const end = i === last[s] ? (s === 0 ? 'is-next-d' : 'is-next-d is-next-m') : '';
+    const gap = i < first[s] ? 'is-pre' : i > last[s] && !ongoing[s] ? 'is-post' : '';
+    // Desde hoy, cada línea sigue discontinua: el presente no es un final.
+    const end = [
+      i === (ongoing[s] ? today : last[s]) && 'is-next-d',
+      i === today && s === lastSide && 'is-next-m',
+    ];
     return { stage, gap, end };
   }),
 );
@@ -53,7 +60,7 @@ const interestList = new Intl.ListFormat(lang === 'es' ? 'es-ES' : 'en-GB').form
           <li class="g12 tl-row">
             {cells.map(({ stage, gap, end }) =>
               stage ? (
-                <article class={`s6 tl-ev ${end}`} id={`etapa-${stage.id}`}>
+                <article class:list={['s6 tl-ev', end]} id={`etapa-${stage.id}`}>
                   <span class:list={['tl-node', { 'is-now': stage.present }]} aria-hidden="true" />
                   <div class="tl-content">
                     <div class="tl-head">
@@ -74,7 +81,7 @@ const interestList = new Intl.ListFormat(lang === 'es' ? 'es-ES' : 'en-GB').form
                   </div>
                 </article>
               ) : (
-                <div class={`s6 tl-ev tl-gap m-hide ${gap}`} aria-hidden="true" />
+                <div class:list={['s6 tl-ev tl-gap m-hide', gap, end]} aria-hidden="true" />
               ),
             )}
           </li>
