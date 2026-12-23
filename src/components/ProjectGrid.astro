@@ -1,0 +1,149 @@
+---
+import type { Project } from '../lib/projects';
+import { defaultCover } from '../data/projects';
+import { href, projectUrl, ui, type Lang } from '../lib/i18n';
+import { imageSrc } from '../lib/images';
+
+interface Props {
+  projects: Project[];
+  lang: Lang;
+}
+
+const { projects, lang } = Astro.props;
+const t = ui[lang].projects;
+const items = await Promise.all(
+  projects.map(async (project) => {
+    // La portada es la primera captura; sin capturas, la imagen por defecto (decorativa).
+    const first = project.images?.[0];
+    return {
+      ...project,
+      page: projectUrl(lang, project.slug),
+      cover: { src: first ? await imageSrc(first.src) : href(defaultCover), alt: first ? first.alt[lang] : '' },
+    };
+  }),
+);
+---
+
+{/* Cada casilla enlaza a su ficha; con JavaScript, el clic abre antes la vista ampliada. */}
+<div class="pgrid" data-pgrid>
+  {
+    items.map((p, i) => (
+      <a class="pgrid-tile rise" href={p.page} style={`animation-delay: ${(i * 0.08).toFixed(2)}s`} data-tile>
+        <div class="cover" style={`view-transition-name: cover-${p.slug}`} data-cover>
+          <img class="cover-img" src={p.cover.src} alt="" width="1200" height="900" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+        <h2 class="t-h3">{p.repo}</h2>
+      </a>
+    ))
+  }
+</div>
+
+<dialog class="pview" data-pview>
+  <div class="pview-veil" data-veil></div>
+  <div class="wrap pview-inner">
+    <div class="pview-bar">
+      <button class="pview-btn pview-close" type="button" aria-label={t.close} data-close>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l10 10M11 1L1 11"></path></svg>
+      </button>
+    </div>
+    <div class="pview-body">
+      {
+        items.map((p) => (
+          <article class="pview-panel" aria-label={p.repo} data-panel hidden>
+            <div class="cover pview-cover" data-cover>
+              <img class="cover-img" src={p.cover.src} alt={p.cover.alt} width="1200" height="900" loading="lazy" decoding="async" />
+            </div>
+            <div class="pview-info">
+              <h2 class="t-h2">{p.repo}</h2>
+              {p.stack && <span class="mono-s muted">{p.stack}</span>}
+              {p.summary[lang] && <p class="t-body muted">{p.summary[lang]}</p>}
+              <div class="pview-actions">
+                <a class="btn btn-primary" href={p.page}>{t.view}</a>
+                <a class="btn btn-secondary" href={p.url} target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Vista ampliada: la portada vuela desde su casilla hasta el centro y vuelve al cerrar.
+  const view = document.querySelector<HTMLDialogElement>('[data-pview]')!;
+  const veil = view.querySelector<HTMLElement>('[data-veil]')!;
+  const tiles = [...document.querySelectorAll<HTMLAnchorElement>('[data-tile]')];
+  const panels = [...view.querySelectorAll<HTMLElement>('[data-panel]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const easing = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
+  const coverOf = (el: HTMLElement) => el.querySelector<HTMLElement>('[data-cover]')!;
+  const names = tiles.map((tile) => coverOf(tile).style.viewTransitionName);
+  let current = 0;
+  let closing = false;
+
+  // El nombre de la transición hacia la ficha solo puede tenerlo una de las dos portadas.
+  const nameCover = (i: number, open: boolean) => {
+    coverOf(tiles[i]).style.viewTransitionName = open ? 'none' : names[i];
+    coverOf(panels[i]).style.viewTransitionName = open ? names[i] : 'none';
+  };
+
+  const show = (i: number) => {
+    current = i;
+    nameCover(current, true);
+    panels.forEach((panel, n) => (panel.hidden = n !== current));
+    view.setAttribute('aria-label', panels[current].getAttribute('aria-label') ?? '');
+  };
+
+  // Transformación que coloca la portada ampliada justo encima de su casilla.
+  const fromTile = () => {
+    const a = coverOf(tiles[current]).getBoundingClientRect();
+    const b = coverOf(panels[current]).getBoundingClientRect();
+    return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})`;
+  };
+
+  const open = (i: number) => {
+    show(i);
+    view.showModal();
+    view.scrollTop = 0;
+    if (reduce.matches) return;
+    coverOf(panels[current]).animate([{ transform: fromTile() }, { transform: 'none' }], { duration: 420, easing });
+    veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing });
+  };
+
+  const close = async () => {
+    if (closing) return;
+    if (!reduce.matches) {
+      closing = true;
+      view.classList.add('is-closing');
+      const options: KeyframeAnimationOptions = { duration: 320, easing, fill: 'forwards' };
+      const animations = [
+        coverOf(panels[current]).animate([{ transform: 'none' }, { transform: fromTile() }], options),
+        veil.animate([{ opacity: 1 }, { opacity: 0 }], options),
+      ];
+      await Promise.allSettled(animations.map((a) => a.finished));
+      view.close();
+      animations.forEach((a) => a.cancel());
+      view.classList.remove('is-closing');
+      closing = false;
+    } else {
+      view.close();
+    }
+    nameCover(current, false);
+    tiles[current].focus({ preventScroll: true });
+  };
+
+  tiles.forEach((tile, i) =>
+    tile.addEventListener('click', (e) => {
+      // Abrir en otra pestaña o ventana sigue yendo a la ficha.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      open(i);
+    }),
+  );
+  view.querySelector('[data-close]')!.addEventListener('click', close);
+  view.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    close();
+  });
+</script>

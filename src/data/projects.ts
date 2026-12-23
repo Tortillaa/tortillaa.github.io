@@ -30,15 +30,17 @@ export interface ProjectMeta {
   description: Localized;
   facts: { label: Localized; value: string }[];
   why?: Localized;
-  featured?: boolean;
 }
 
+// Las portadas de los proyectos van siempre en inglés, también en la web en español. Por eso factory, skills
+// y mcp usan una copia local traducida en vez de la de su repo. La de la propia web se queda en español.
 // Proyectos con ficha propia. Un repo público con el topic `portfolio` que no esté aquí
 // también aparece en la web, con su descripción de GitHub y una portada genérica.
 export const projectMeta: ProjectMeta[] = [
   {
     slug: 'prz-factory',
     repo: 'prz-factory',
+    images: [{ src: '/images/projects/prz-factory/cover.png', alt: { es: 'Portada de prz-factory', en: 'prz-factory cover' } }],
     tags: ['ia', 'desarrollo'],
     stage: 'master',
     stack: 'Node.js ≥22 · ESM · 0 deps',
@@ -55,7 +57,6 @@ export const projectMeta: ProjectMeta[] = [
       { label: { es: 'Dependencias', en: 'Dependencies' }, value: '0' },
       { label: { es: 'Licencia', en: 'License' }, value: 'MIT' },
     ],
-    featured: true,
   },
   {
     slug: 'tortillaa-github-io',
@@ -80,6 +81,7 @@ export const projectMeta: ProjectMeta[] = [
   {
     slug: 'prz-skills',
     repo: 'prz-skills',
+    images: [{ src: '/images/projects/prz-skills/cover.png', alt: { es: 'Portada de prz-skills', en: 'prz-skills cover' } }],
     tags: ['ia', 'desarrollo'],
     stage: 'master',
     stack: 'Agent Skills · Markdown',
@@ -101,6 +103,7 @@ export const projectMeta: ProjectMeta[] = [
   {
     slug: 'prz-mcp',
     repo: 'prz-mcp',
+    images: [{ src: '/images/projects/prz-mcp/cover.png', alt: { es: 'Portada de prz-mcp', en: 'prz-mcp cover' } }],
     tags: ['ia', 'datos'],
     stage: 'master',
     stack: 'Python · DuckDB · MCP',
@@ -118,6 +121,5 @@ export const projectMeta: ProjectMeta[] = [
       { label: { es: 'Datos', en: 'Data' }, value: 'Parquet · CSV' },
       { label: { es: 'Licencia', en: 'License' }, value: 'MIT' },
     ],
-    featured: true,
   },
 ];

@@ -1,18 +1,16 @@
 ---
 import BrandMark from './BrandMark.astro';
 import LangToggle from './LangToggle.astro';
-import { pageUrl, tr, ui, type Lang, type PageId } from '../lib/i18n';
+import { pageUrl, ui, type Lang, type PageId } from '../lib/i18n';
 import { profile } from '../data/profile';
 
 interface Props {
   lang: Lang;
   page?: PageId;
   alt: string;
-  /** Franja AHORA encima de la cabecera (solo en el inicio). */
-  nowBar?: boolean;
 }
 
-const { lang, page, alt, nowBar = false } = Astro.props;
+const { lang, page, alt } = Astro.props;
 const t = ui[lang];
 const pages: PageId[] = ['home', 'projects', 'journey', 'contact'];
 const items = pages.map((id, i) => ({
@@ -23,21 +21,6 @@ const items = pages.map((id, i) => ({
   current: id === page,
 }));
 ---
-
-{
-  /* Franja AHORA: hija directa del body para que se quede fija arriba al hacer scroll. */
-  nowBar && (
-    <aside class="now-bar" aria-label={t.now}>
-      <p class="wrap now-text">
-        <span class="now-tag">
-          <span class="dot blink" aria-hidden="true" />
-          <span class="label">{t.now}</span>
-        </span>
-        <span>{tr(profile.now.line, lang)}</span>
-      </p>
-    </aside>
-  )
-}
 
 <div class="site-top">
 

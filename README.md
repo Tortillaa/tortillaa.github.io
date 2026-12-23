@@ -25,7 +25,7 @@ npm run build    # genera dist/
 
 | Qué | Archivo |
 | --- | --- |
-| Rol, AHORA, skills, idiomas, enlaces | `src/data/profile.ts` |
+| Trabajo y estudios actuales, ciudad, idiomas, intereses, enlaces | `src/data/profile.ts` |
 | Etapas y cronología de la trayectoria | `src/data/chapters.ts` |
 | Proyectos con ficha propia | `src/data/projects.ts` |
 | Textos de la interfaz (ES / EN) | `src/lib/i18n.ts` |

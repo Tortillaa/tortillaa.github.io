@@ -29,7 +29,7 @@ const updated = project.pushedAt
   alt={projectUrl(other(lang), project.slug)}
 >
   <div class="wrap project">
-    <a class="link t-small link-tap" href={pageUrl(lang, 'projects')}>← {t.back}</a>
+    <a class="link t-small link-tap" href={pageUrl(lang, 'projects')}>{t.back}</a>
 
     <div class="g12 md-stack project-grid">
       <div class="s7 rise">
@@ -66,7 +66,7 @@ const updated = project.pushedAt
                 <dt class="t-small muted">{t.stage}</dt>
                 <dd>
                   <a class="link t-small" href={`${pageUrl(lang, 'journey')}#etapa-${stage.id}`}>
-                    {stage.title[lang]} →
+                    {stage.title[lang]}
                   </a>
                 </dd>
               </div>

@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import FactIcon from '../components/FactIcon.astro';
 import { profile, spokenLanguages } from '../data/profile';
-import { other, pageUrl, tr, ui, type Lang } from '../lib/i18n';
+import { other, pageUrl, ui, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -9,58 +10,38 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang].contact;
-const links = [profile.links.linkedin, profile.links.github];
+const lines = [
+  { text: t.talk, link: profile.links.linkedin },
+  { text: t.code, link: profile.links.github },
+];
+// «Español, catalán e inglés»: en español los idiomas van en minúscula salvo el primero.
+const names = spokenLanguages.map((l, i) => (lang === 'es' && i > 0 ? l.name.es.toLowerCase() : l.name[lang]));
+const languages = new Intl.ListFormat(lang === 'es' ? 'es-ES' : 'en-GB').format(names);
 ---
 
 <Base lang={lang} page="contact" title={t.title} alt={pageUrl(other(lang), 'contact')}>
-  <header class="wrap page-head">
-    <div class="page-head-copy rise">
-      <span class="label">{t.eyebrow}</span>
-      <h1 class="t-h1">{t.heading}</h1>
-      <p class="t-lead muted">{t.lead}</p>
-    </div>
-  </header>
-
-  <section class="wrap section">
-    <div class="g12 md-stack contact-grid">
-      <ul class="s8 contact-rows rise" style="animation-delay: 0.1s">
-        {
-          links.map((l) => (
-            <li>
-              <a class="crow" href={l.url} target="_blank" rel="noopener noreferrer">
-                <span class="crow-text">
-                  <span class="t-h1">{l.label}</span>
-                  <span class="mono muted">{l.handle}</span>
-                </span>
-                <span class="arrow t-h2" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-
-      <aside class="s4 contact-aside rise" style="animation-delay: 0.2s">
-        <div class="open-to">
-          <span class="label">{t.openTo}</span>
-          <p class="t-h3">{tr(profile.openTo, lang)}</p>
-        </div>
-        <dl class="kv">
-          <div class="kv-row kv-pair">
-            <dt class="t-small muted">{t.location}</dt>
-            <dd class="t-body">{profile.city}</dd>
-          </div>
-          <div class="kv-row kv-pair">
-            <dt class="t-small muted">{t.languages}</dt>
-            <dd class="t-body">{spokenLanguages.map((l) => l.name[lang]).join(' · ')}</dd>
-          </div>
-          <div class="kv-row kv-pair">
-            <dt class="t-small muted">{t.now}</dt>
-            <dd class="t-body">{profile.now.main}</dd>
-          </div>
-        </dl>
-      </aside>
-    </div>
+  <section class="wrap say rise">
+    <h1 class="t-display say-lines">
+      {
+        lines.map(({ text, link }) => (
+          <span>
+            {text}{' '}
+            <a class="say-link" href={link.url} target="_blank" rel="noopener noreferrer">
+              {link.label}<span class="say-arrow" aria-hidden="true">↗</span>
+            </a>
+          </span>
+        ))
+      }
+    </h1>
+    <ul class="facts t-lead muted">
+      <li>
+        <FactIcon name="city" />
+        <span><span class="sr-only">{t.location}: </span>{profile.city}</span>
+      </li>
+      <li>
+        <FactIcon name="languages" />
+        <span><span class="sr-only">{t.languages}: </span>{languages}</span>
+      </li>
+    </ul>
   </section>
 </Base>

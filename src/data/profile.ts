@@ -6,18 +6,16 @@ export const profile = {
   nick: 'Tortillaa',
   city: 'Barcelona',
   avatar: '/images/avatar.jpg',
+  // `role`, `intro`, `openTo` y `skills` no salen ahora en ninguna página; se conservan por si vuelven.
   role: 'Data Engineer · AI Engineer',
   intro: {
     es: 'Uno software y análisis de datos para crear tecnología útil, desde Barcelona.',
     en: 'I bridge software and data analysis to build useful technology, from Barcelona.',
   } as Localized,
+  /** Lo que hago ahora: sale en el inicio. */
   now: {
-    main: 'Data Engineer · Foxize',
-    /** La franja AHORA de arriba del inicio. */
-    line: {
-      es: 'Data Engineer en Foxize · Máster en IA y Big Data en Monlau',
-      en: 'Data Engineer at Foxize · Master’s in AI & Big Data at Monlau',
-    } as Localized,
+    work: { es: 'Data Engineer en Foxize', en: 'Data Engineer at Foxize' } as Localized,
+    study: { es: 'Máster en IA y Big Data en Monlau', en: 'Master’s in AI & Big Data at Monlau' } as Localized,
   },
   openTo: {
     es: 'Proyectos de automatización con IA y de datos, construidos con tecnologías nuevas.',
@@ -29,7 +27,7 @@ export const profile = {
   },
 };
 
-/** Lo que sigo de cerca. Sale en «Conocimientos» del inicio y en su propio bloque de la trayectoria. */
+/** Lo que sigo de cerca. Sale al final de la línea de tiempo de la trayectoria. */
 export const interests: Localized[] = [
   { es: 'IA', en: 'AI' },
   { es: 'Big Data', en: 'Big Data' },

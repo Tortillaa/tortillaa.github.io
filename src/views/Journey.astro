@@ -22,33 +22,25 @@ const rows = timeline.map((row, i) =>
     const stage = row[s] ? stageById(row[s]!) : undefined;
     // Hueco antes de la primera etapa: línea discontinua; después de la última: sin línea.
     const gap = i < first[s] ? 'is-pre' : i > last[s] ? 'is-post' : '';
-    // La línea se corta en la última etapa. La de estudios solo en escritorio:
-    // en móvil las dos líneas se funden y tras ella aún viene la profesional.
-    const end = i === last[s] ? (s === 0 ? 'is-last-d' : 'is-last') : '';
+    // Tras la última etapa, la línea sigue discontinua hasta los intereses: en escritorio desde
+    // la de estudios; en móvil, donde las dos se funden, desde la profesional.
+    const end = i === last[s] ? (s === 0 ? 'is-next-d' : 'is-last is-next-m') : '';
     return { stage, gap, end };
   }),
 );
+const interestList = new Intl.ListFormat(lang === 'es' ? 'es-ES' : 'en-GB').format(interests.map((name) => name[lang]));
 ---
 
 <Base lang={lang} page="journey" title={t.title} alt={pageUrl(other(lang), 'journey')}>
-  <header class="wrap page-head">
-    <div class="page-head-copy rise">
-      <span class="label">{t.eyebrow}</span>
-      <h1 class="t-h1">{t.heading}</h1>
-      <p class="t-lead muted">{t.lead}</p>
-    </div>
-  </header>
-
-  <section class="wrap section" aria-labelledby="tl-title">
+  <section class="wrap section page-top" aria-labelledby="tl-title">
+    <h1 class="sr-only">{t.heading}</h1>
     <h2 class="sr-only" id="tl-title">{t.both}</h2>
     <div class="g12 tl-tracks m-hide" aria-hidden="true">
       <div class="s6 tl-track">
         <span class="t-h2">{t.studies}</span>
-        <span class="t-small muted">{t.studiesSub}</span>
       </div>
       <div class="s6 tl-track">
         <span class="t-h2">{t.work}</span>
-        <span class="t-small muted">{t.workSub}</span>
       </div>
     </div>
     <div class="tl-tracks tl-tracks-m m-only" aria-hidden="true">
@@ -88,23 +80,15 @@ const rows = timeline.map((row, i) =>
           </li>
         ))
       }
+      <li class="g12 tl-row">
+        <div class="s6 tl-ev is-last tl-interests">
+          <span class="tl-node is-open" aria-hidden="true"></span>
+          <div class="tl-content">
+            <h2 class="label">{t.interests}</h2>
+            <p class="t-h3">{interestList}</p>
+          </div>
+        </div>
+      </li>
     </ol>
-  </section>
-
-  <section class="wrap section" aria-labelledby="int-title">
-    <div class="sec-head">
-      <h2 class="t-h2" id="int-title">{t.interests}</h2>
-      <span class="t-small muted">{t.interestsSub}</span>
-    </div>
-    <ul class="int-grid">
-      {
-        interests.map((name, i) => (
-          <li class="int-item">
-            <span class="mono-s muted">{String(i + 1).padStart(2, '0')}</span>
-            <span class="t-h3">{name[lang]}</span>
-          </li>
-        ))
-      }
-    </ul>
   </section>
 </Base>
