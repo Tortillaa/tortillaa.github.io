@@ -32,7 +32,6 @@ export const ui = {
     close: 'Cerrar',
     toggleLabel: 'Switch to English',
     skip: 'Saltar al contenido',
-    brandDesc: 'Portfolio',
     home: {
       title: 'Aitor Pérez · Data & AI Engineer',
       iam: 'Soy',
@@ -90,7 +89,6 @@ export const ui = {
     close: 'Close',
     toggleLabel: 'Cambiar a español',
     skip: 'Skip to content',
-    brandDesc: 'Portfolio',
     home: {
       title: 'Aitor Pérez · Data & AI Engineer',
       iam: 'I’m',

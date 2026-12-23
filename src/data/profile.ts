@@ -5,6 +5,8 @@ export const profile = {
   name: 'Aitor Pérez',
   nick: 'Tortillaa',
   city: 'Barcelona',
+  /** Ubicación completa: sale en Contacto. */
+  location: { es: 'Barcelona, España', en: 'Barcelona, Spain' } as Localized,
   avatar: '/images/avatar.jpg',
   // `role`, `intro`, `openTo` y `skills` no salen ahora en ninguna página; se conservan por si vuelven.
   role: 'Data Engineer · AI Engineer',

@@ -29,7 +29,7 @@ const items = pages.map((id, i) => ({
       <BrandMark />
       <span class="brand-name">{profile.nick}</span>
       <span class="brand-sep" aria-hidden="true"></span>
-      <span class="brand-desc">{t.brandDesc}</span>
+      <span class="brand-desc">{profile.name}</span>
     </a>
     <div class="hdr-right">
       <nav class="hdr-nav" aria-label={t.navLabel}>
@@ -52,7 +52,7 @@ const items = pages.map((id, i) => ({
       <BrandMark />
       <span class="brand-name">{profile.nick}</span>
       <span class="brand-sep" aria-hidden="true"></span>
-      <span class="brand-desc">{t.brandDesc}</span>
+      <span class="brand-desc">{profile.name}</span>
     </a>
     <button class="menu-close" type="button" data-menu-close>
       {t.close}

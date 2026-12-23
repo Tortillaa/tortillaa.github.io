@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import FactIcon from '../components/FactIcon.astro';
 import { profile, spokenLanguages } from '../data/profile';
-import { other, pageUrl, ui, type Lang } from '../lib/i18n';
+import { other, pageUrl, tr, ui, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -36,7 +36,7 @@ const languages = new Intl.ListFormat(lang === 'es' ? 'es-ES' : 'en-GB').format(
     <ul class="facts t-lead muted">
       <li>
         <FactIcon name="city" />
-        <span><span class="sr-only">{t.location}: </span>{profile.city}</span>
+        <span><span class="sr-only">{t.location}: </span>{tr(profile.location, lang)}</span>
       </li>
       <li>
         <FactIcon name="languages" />
