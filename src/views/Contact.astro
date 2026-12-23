@@ -14,8 +14,8 @@ const lines = [
   { text: t.talk, link: profile.links.linkedin, Tag: 'h1' as const },
   { text: t.code, link: profile.links.github, Tag: 'p' as const },
 ];
-// «Español (nativo), catalán (nativo) e inglés…»: en español van en minúscula salvo el primero.
-const names = spokenLanguages.map((l, i) => `${lang === 'es' && i > 0 ? l.name.es.toLowerCase() : l.name[lang]} (${l.level[lang]})`);
+// «Español, catalán e inglés»: en español los idiomas van en minúscula salvo el primero. Sin nivel, a propósito.
+const names = spokenLanguages.map((l, i) => (lang === 'es' && i > 0 ? l.name.es.toLowerCase() : l.name[lang]));
 const languages = new Intl.ListFormat(lang === 'es' ? 'es-ES' : 'en-GB').format(names);
 ---
 

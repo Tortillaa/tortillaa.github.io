@@ -531,9 +531,6 @@ main:has(> .say) {
 .say-link:hover {
   text-decoration-color: var(--ink);
 }
-.home-talk {
-  text-underline-offset: 6px;
-}
 .say-arrow {
   display: inline-block;
   margin-left: 0.1em;

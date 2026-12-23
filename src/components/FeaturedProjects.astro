@@ -1,6 +1,6 @@
 ---
 import ProjectTile from './ProjectTile.astro';
-import { ui, type Lang } from '../lib/i18n';
+import { pageUrl, ui, type Lang } from '../lib/i18n';
 import { getProjects } from '../lib/projects';
 
 interface Props {
@@ -8,12 +8,16 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const t = ui[lang].home;
 const projects = (await getProjects()).filter((p) => p.featured);
 ---
 
 <section class="wrap section featured" aria-labelledby="featured-title">
-  <h2 class="t-h2" id="featured-title">{ui[lang].home.featured}</h2>
+  <h2 class="t-h2" id="featured-title">{t.featured}</h2>
   <div class="pgrid">
     {projects.map((project) => <ProjectTile project={project} lang={lang} heading="h3" />)}
   </div>
+  <p class="t-small muted">
+    {t.more} <a class="link" href={pageUrl(lang, 'projects')}>{t.all}</a>
+  </p>
 </section>
