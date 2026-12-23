@@ -567,6 +567,15 @@ main:has(> .say) {
   margin-top: calc((1lh - 10px) / 2);
   justify-self: center;
 }
+/* Etiqueta negra: el texto queda alineado con el de la línea de abajo (14 + 10 + 12 = 20 + 16) */
+.facts .fact-live {
+  width: fit-content;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 16px 6px 14px;
+  background: var(--ink);
+  color: var(--paper);
+}
 
 /* Tabla de datos (ficha de proyecto) */
 .kv {
@@ -952,9 +961,9 @@ html:has(.pview[open]) {
     opacity: 0.15;
   }
 }
-/* Solo parpadea el punto de «Ahora en Foxize», en el inicio: tres veces (< 5 s) y se queda fijo */
+/* Solo parpadea el punto de «Ahora en Foxize», en el inicio: como el piloto de una cámara grabando */
 .blink {
-  animation: live 1.6s ease-in-out 3;
+  animation: live 1.6s ease-in-out infinite;
 }
 
 /* Transiciones suaves entre páginas: la portada viaja de la rejilla a la ficha */
