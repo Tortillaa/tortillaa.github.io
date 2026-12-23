@@ -2,33 +2,33 @@
 
 **[tortillaa.github.io](https://tortillaa.github.io/)**
 
-Portfolio de Aitor Pérez, Data Engineer y AI Engineer en Barcelona. Los protagonistas son los repos públicos de GitHub; la trayectoria se cuenta aparte, en dos líneas de tiempo: estudios y profesional. En español e inglés.
+The portfolio of Aitor Pérez, Data Engineer and AI Engineer in Barcelona. My public GitHub repos take centre stage, and a separate page tells the story behind them as two parallel timelines: education and work. Available in Spanish and English.
 
 ## Stack
 
-- **Astro**: web estática, sin framework en el cliente (solo dos scripts pequeños: la galería de imágenes de los proyectos y el menú móvil).
-- **CSS** propio: rejilla minimalista, animaciones con `@keyframes` y transiciones entre páginas con View Transitions. Respeta "reducir movimiento".
-- **GitHub Pages**, publicado con GitHub Actions en cada push a `main`.
+- **Astro**: a static site with no client-side framework. The only JavaScript is a few small scripts: the project viewer, the image gallery and the mobile menu.
+- **Hand-written CSS**: a minimalist grid, `@keyframes` animations and page transitions built on View Transitions. It honours the "reduce motion" setting.
+- **GitHub Pages**, deployed by GitHub Actions on every push to `main`.
 
-## Desarrollo
+## Development
 
-Requiere **Node.js 22.23.4 o superior** (lo exige Astro 7.4). El `.nvmrc` fija la línea 22: `nvm use`.
+You need **Node.js 22.23.4 or later** (required by Astro 7.4). `.nvmrc` pins the 22 line, so `nvm use` will do.
 
 ```bash
 npm install
 npm run dev      # http://localhost:4321/
-npm run check    # tipos y plantillas
-npm run build    # genera dist/
+npm run check    # types and templates
+npm run build    # outputs to dist/
 ```
 
-## Dónde se cambia cada cosa
+## Where to change things
 
-| Qué | Archivo |
+| What | File |
 | --- | --- |
-| Trabajo y estudios actuales, ciudad, idiomas, intereses, enlaces | `src/data/profile.ts` |
-| Etapas y cronología de la trayectoria | `src/data/chapters.ts` |
-| Proyectos con ficha propia | `src/data/projects.ts` |
-| Textos de la interfaz (ES / EN) | `src/lib/i18n.ts` |
-| Colores, tipografía, animaciones, móvil | `src/styles/global.css` |
+| Current job and studies, city, languages, interests, links | `src/data/profile.ts` |
+| Journey stages and timeline | `src/data/chapters.ts` |
+| Projects with their own page | `src/data/projects.ts` |
+| Interface copy (ES / EN) | `src/lib/i18n.ts` |
+| Colours, type, animations, mobile | `src/styles/global.css` |
 
-Un repo público con el topic `portfolio` aparece solo en la web en el siguiente build, aunque no esté en `projects.ts`.
+Any public repo tagged with the `portfolio` topic shows up on the site at the next build, even if it isn't listed in `projects.ts`.
