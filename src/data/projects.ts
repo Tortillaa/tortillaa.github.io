@@ -1,12 +1,11 @@
 import type { Localized } from '../lib/i18n';
-import type { Tag } from './chapters';
 
 /** Portada de los proyectos que aún no tienen capturas. */
 export const defaultCover = '/images/projects/default.svg';
 
-/** Una captura del proyecto: ruta dentro de `public/` y texto alternativo en los dos idiomas. */
+/** Una captura del proyecto: ruta dentro de `public/` (una sola o una por idioma) y texto alternativo. */
 export interface ProjectImage {
-  src: string;
+  src: string | Localized;
   alt: Localized;
 }
 
@@ -14,9 +13,6 @@ export interface ProjectMeta {
   slug: string;
   /** Nombre del repo en github.com/Tortillaa. */
   repo: string;
-  tags: Tag[];
-  /** Etapa de la trayectoria de la que salió (id en `src/data/chapters.ts`). */
-  stage?: string;
   /**
    * Capturas del proyecto (4:3), en `public/images/projects/<slug>/`.
    * La primera es la portada de la rejilla; en la ficha se ven todas en diapositivas.
@@ -24,100 +20,189 @@ export interface ProjectMeta {
    */
   images?: ProjectImage[];
   stack: string;
-  /** Una línea para la casilla de la rejilla. */
+  /** Una frase: sale en la rejilla y al principio de la ficha. */
   summary: Localized;
-  /** El párrafo de la ficha. */
-  description: Localized;
-  facts: { label: Localized; value: string }[];
-  why?: Localized;
+  /** Los bloques de la ficha: tres o cuatro, con un título corto y un par de frases. */
+  sections?: { title: Localized; text: Localized }[];
+  /** Nota al final de la ficha. Con `project` (un slug), la frase termina en un enlace a ese proyecto. */
+  note?: { title: Localized; text: Localized; project?: string };
+  /** Sale en el inicio. */
   featured?: boolean;
 }
 
+// Las portadas de los proyectos van siempre en inglés, también en la web en español. Por eso factory, skills
+// y mcp usan una copia local traducida en vez de la de su repo. La de la propia web
+// es una captura del inicio, una por idioma: hay que rehacerla cuando cambie el diseño.
 // Proyectos con ficha propia. Un repo público con el topic `portfolio` que no esté aquí
 // también aparece en la web, con su descripción de GitHub y una portada genérica.
 export const projectMeta: ProjectMeta[] = [
   {
     slug: 'prz-factory',
+    featured: true,
     repo: 'prz-factory',
-    tags: ['ia', 'desarrollo'],
-    stage: 'master',
+    images: [{ src: '/images/projects/prz-factory/cover.png', alt: { es: 'Portada de prz-factory', en: 'prz-factory cover' } }],
     stack: 'Node.js ≥22 · ESM · 0 deps',
     summary: {
       es: 'Meta-harness de uso personal para agentes de código, con un tablero kanban local sobre el que trabajan los agentes.',
       en: 'A personal meta-harness for coding agents, built around a local kanban board the agents work on.',
     },
-    description: {
-      es: 'Meta-harness de uso personal para agentes de código. Gira en torno a un tablero kanban local sobre el que trabajan los agentes, cada uno con un solo rol (spec, build, review, merge), y un merge gate que decide qué llega a main. Corre en Orca, con Claude Code y Grok.',
-      en: 'A meta-harness for coding agents, for personal use. It is built around a local kanban board the agents work on, each with a single role (spec, build, review, merge), and a merge gate that decides what reaches main. Runs in Orca, with Claude Code and Grok.',
-    },
-    facts: [
-      { label: { es: 'Stack', en: 'Stack' }, value: 'Node.js ≥22 · ESM' },
-      { label: { es: 'Dependencias', en: 'Dependencies' }, value: '0' },
-      { label: { es: 'Licencia', en: 'License' }, value: 'MIT' },
+    sections: [
+      {
+        title: { es: 'Qué hace', en: 'What it does' },
+        text: {
+          es: 'Le cuento una idea al Spec Writer y la afinamos hablando hasta que queda clara. Después pasa al resto de agentes, que la programan, la revisan y la llevan a main.',
+          en: 'I tell the Spec Writer an idea and we talk it through until it is clear. Then it goes to the other agents, who build it, review it and take it to main.',
+        },
+      },
+      {
+        title: { es: 'Cómo lo probé', en: 'How I tested it' },
+        text: {
+          es: 'Con agentes reales, en su propio repositorio: un cambio pequeño pasó de la idea a main sin que yo interviniera. Después hice prz-\u2060mcp con ella.',
+          en: 'With real agents, in its own repository: a small change went from idea to main without me stepping in. I then used it to build prz-\u2060mcp.',
+        },
+      },
+      {
+        title: { es: 'Quién decide', en: 'Who decides' },
+        text: {
+          es: 'Un merge gate solo deja pasar lo que aprobó la revisión y distingue si afecta al negocio. Si no afecta, llega solo a main; si afecta o es un cambio grande, espera mi aprobación.',
+          en: 'A merge gate only lets through what the review approved and checks whether it affects the business. If not, it lands on main by itself; if it does, or it is a big change, it waits for my approval.',
+        },
+      },
     ],
-    featured: true,
+    note: {
+      title: { es: '* Solo para uso personal.', en: '* For personal use only.' },
+      text: {
+        es: 'Hay cambios que llegan a main sin que los revise una persona. En el software de una empresa sería una mala práctica: ahí siempre tiene que revisarlos alguien.',
+        en: 'Some changes reach main without a person reviewing them. In company software that would be bad practice: there, someone always has to review them.',
+      },
+    },
   },
   {
     slug: 'tortillaa-github-io',
     repo: 'tortillaa.github.io',
-    tags: ['desarrollo'],
-    stage: 'desarrollo',
+    images: [
+      {
+        src: { es: '/images/projects/tortillaa-github-io/cover-es.png', en: '/images/projects/tortillaa-github-io/cover-en.png' },
+        alt: { es: 'Inicio de tortillaa.github.io', en: 'tortillaa.github.io home page' },
+      },
+    ],
     stack: 'Astro · GitHub Pages',
     summary: {
       es: 'Esta web: diseñada desde cero, construida con Astro y publicada en GitHub Pages.',
       en: 'This site: designed from scratch, built with Astro and published on GitHub Pages.',
     },
-    description: {
-      es: 'Esta misma web: Astro sin framework en el cliente, en español e inglés, y publicada en GitHub Pages.',
-      en: 'This very site: Astro with no client-side framework, in Spanish and English, published on GitHub Pages.',
-    },
-    facts: [
-      { label: { es: 'Stack', en: 'Stack' }, value: 'Astro · CSS' },
-      { label: { es: 'Idiomas', en: 'Languages' }, value: 'ES · EN' },
-      { label: { es: 'Hosting', en: 'Hosting' }, value: 'GitHub Pages' },
+    sections: [
+      {
+        title: { es: 'Qué hace', en: 'What it does' },
+        text: {
+          es: 'Reúne mis proyectos y mi trayectoria, en español e inglés. Los proyectos se leen de GitHub cada vez que se publica la web.',
+          en: 'It brings together my projects and my journey, in Spanish and English. The projects are read from GitHub every time the site is published.',
+        },
+      },
+      {
+        title: { es: 'Cómo está hecha', en: 'How it’s built' },
+        text: {
+          es: 'Con Astro y CSS escrito a mano, sin frameworks en el navegador. Cada cambio en main se publica solo en GitHub Pages.',
+          en: 'With Astro and hand-written CSS, and no frameworks in the browser. Every change to main is published to GitHub Pages automatically.',
+        },
+      },
+      {
+        title: { es: 'Qué he cuidado', en: 'What I focused on' },
+        text: {
+          es: 'Que el contenido sea lo primero: poco texto, pocos colores y solo las animaciones que ayudan. Se adapta al móvil y respeta la opción de reducir movimiento.',
+          en: 'Putting content first: little text, few colours and only the animations that help. It adapts to mobile and honours the reduced motion setting.',
+        },
+      },
     ],
   },
   {
     slug: 'prz-skills',
     repo: 'prz-skills',
-    tags: ['ia', 'desarrollo'],
-    stage: 'master',
+    images: [{ src: '/images/projects/prz-skills/cover.png', alt: { es: 'Portada de prz-skills', en: 'prz-skills cover' } }],
     stack: 'Agent Skills · Markdown',
     summary: {
       es: 'Colección personal de skills para agentes de código, encadenadas en un flujo que va de la idea a la revisión.',
       en: 'A personal collection of skills for coding agents, chained into a workflow that goes from the idea to the review.',
     },
-    description: {
-      es: 'Colección personal de skills para agentes en el formato abierto Agent Skills, así que funcionan en Cursor, Claude Code, Codex y otros. Las skills prz forman un flujo: initrepo fija la base del repo, y por cada funcionalidad grillme interroga la idea, plan la convierte en un plan, doc mantiene la documentación al día y review da un GO o NO GO con pruebas. Se pasan el trabajo con archivos markdown en la carpeta .prz/.',
-      en: 'A personal collection of agent skills in the open Agent Skills format, so they work in Cursor, Claude Code, Codex and others. The prz skills form a workflow: initrepo sets up the base of the repo, and for each feature grillme questions the idea, plan turns it into a plan, doc keeps the documentation up to date and review gives a GO or NO GO with evidence. They hand work to each other through markdown files in the .prz/ folder.',
-    },
-    facts: [
-      { label: { es: 'Formato', en: 'Format' }, value: 'Agent Skills' },
-      { label: { es: 'Skills', en: 'Skills' }, value: '5' },
-      { label: { es: 'Agentes', en: 'Agents' }, value: 'Cursor · Claude Code · Codex' },
-      { label: { es: 'Licencia', en: 'License' }, value: 'MIT' },
+    sections: [
+      {
+        title: { es: 'Qué hace', en: 'What it does' },
+        text: {
+          es: 'Aplica el principio del Spec-\u2060Driven Development: primero se define qué hay que hacer y después se programa. Cinco skills guían al agente en cada paso, de la idea a la revisión.',
+          en: 'It applies the principle behind Spec-\u2060Driven Development: first define what needs doing, then build it. Five skills guide the agent at every step, from the idea to the review.',
+        },
+      },
+      {
+        title: { es: 'Por dónde empieza', en: 'Where it starts' },
+        text: {
+          es: 'Con grillme: me hace preguntas sobre la idea, una a una, y documenta las respuestas. Ese documento es la referencia que usa después el agente para desarrollar.',
+          en: 'With grillme: it asks me about the idea, one question at a time, and documents the answers. That document is the reference the agent then builds from.',
+        },
+      },
+      {
+        title: { es: 'Cómo encajan', en: 'How they fit together' },
+        text: {
+          es: 'Se pasan el trabajo con archivos markdown. Cada decisión, criterio y tarea tiene un identificador fijo, así que cada paso se puede rastrear hasta el anterior.',
+          en: 'They hand work to each other through markdown files. Every decision, criterion and task has a fixed ID, so each step can be traced back to the previous one.',
+        },
+      },
+      {
+        title: { es: 'Cómo se revisa', en: 'How work is reviewed' },
+        text: {
+          es: 'La última skill compara lo programado con el plan y con las decisiones iniciales, y da un GO o un NO GO con pruebas.',
+          en: 'The last skill compares what was built with the plan and the initial decisions, and gives a GO or NO GO with evidence.',
+        },
+      },
     ],
+    note: {
+      title: { es: 'Aquí empezó todo.', en: 'This is where it started.' },
+      text: {
+        es: 'Fue mi primera toma de contacto con el desarrollo con agentes de IA, e inspiró buena parte de',
+        en: 'It was my first step into building with AI agents, and it inspired much of',
+      },
+      project: 'prz-factory',
+    },
   },
   {
     slug: 'prz-mcp',
+    featured: true,
     repo: 'prz-mcp',
-    tags: ['ia', 'datos'],
-    stage: 'master',
+    images: [{ src: '/images/projects/prz-mcp/cover.png', alt: { es: 'Portada de prz-mcp', en: 'prz-mcp cover' } }],
     stack: 'Python · DuckDB · MCP',
     summary: {
-      es: 'Pequeño servidor MCP para trastear con la tecnología: deja que un agente de IA consulte ficheros Parquet y CSV con SQL de solo lectura.',
-      en: 'A small MCP server for tinkering with the technology: it lets an AI agent query Parquet and CSV files with read-only SQL.',
+      es: 'Servidor MCP que deja que un agente de IA consulte ficheros Parquet y CSV con SQL de solo lectura.',
+      en: 'An MCP server that lets an AI agent query Parquet and CSV files with read-only SQL.',
     },
-    description: {
-      es: 'Un servidor MCP pequeño para trastear con esta tecnología. Expone ficheros Parquet y CSV locales como tablas de DuckDB para que un agente como Claude Code las explore (list_tables, describe_table, sample_rows) y lance consultas SQL de solo lectura con query. Lo probé con los datos abiertos de uso de Bicing de Barcelona: el agente escribió su propio SQL para encontrar las horas punta y los huecos en los datos. Un guard rechaza todo lo que no sea un SELECT y el servidor no puede acceder a ficheros de fuera de la carpeta de datos ni a la red.',
-      en: 'A small MCP server for tinkering with the technology. It exposes local Parquet and CSV files as DuckDB tables so an agent like Claude Code can explore them (list_tables, describe_table, sample_rows) and run read-only SQL with query. I tried it on Barcelona’s open Bicing usage data: the agent wrote its own SQL to find the peak hours and the gaps in the data. A guard rejects anything that is not a SELECT, and the server cannot reach files outside the data folder or the network.',
-    },
-    facts: [
-      { label: { es: 'Stack', en: 'Stack' }, value: 'Python ≥3.11 · DuckDB' },
-      { label: { es: 'Herramientas', en: 'Tools' }, value: '4' },
-      { label: { es: 'Datos', en: 'Data' }, value: 'Parquet · CSV' },
-      { label: { es: 'Licencia', en: 'License' }, value: 'MIT' },
+    sections: [
+      {
+        title: { es: 'Qué hace', en: 'What it does' },
+        text: {
+          es: 'Convierte ficheros Parquet y CSV locales en tablas de DuckDB. Un agente como Claude Code las explora y escribe sus propias consultas.',
+          en: 'It turns local Parquet and CSV files into DuckDB tables. An agent like Claude Code explores them and writes its own queries.',
+        },
+      },
+      {
+        title: { es: 'Cómo lo probé', en: 'How I tested it' },
+        text: {
+          es: 'Con los datos abiertos de Bicing, en Barcelona. El agente encontró la hora punta, las 18:00, y detectó que faltaba casi un 10 % de los datos. Comprobé sus respuestas aparte con DuckDB.',
+          en: 'With Barcelona’s open Bicing data. The agent found the busiest time, 18:00, and noticed that almost 10% of the data was missing. I checked its answers separately with DuckDB.',
+        },
+      },
+      {
+        title: { es: 'Por qué es seguro', en: 'Why it’s safe' },
+        text: {
+          es: 'Solo admite consultas SELECT. No puede modificar los datos, salir a la red ni leer ficheros de fuera de la carpeta de datos.',
+          en: 'It only accepts SELECT queries. It can’t change the data, reach the network or read files outside the data folder.',
+        },
+      },
     ],
-    featured: true,
+    note: {
+      title: { es: 'Hecho con agentes de IA.', en: 'Built with AI agents.' },
+      text: {
+        es: 'Lo desarrollé con mi propio meta-harness,',
+        en: 'I developed it with my own meta-harness,',
+      },
+      project: 'prz-factory',
+    },
   },
 ];

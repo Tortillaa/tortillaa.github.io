@@ -1,43 +1,25 @@
 ---
 import BrandMark from './BrandMark.astro';
 import LangToggle from './LangToggle.astro';
-import { pageUrl, tr, ui, type Lang, type PageId } from '../lib/i18n';
+import { pageUrl, ui, type Lang, type PageId } from '../lib/i18n';
 import { profile } from '../data/profile';
 
 interface Props {
   lang: Lang;
   page?: PageId;
   alt: string;
-  /** Franja AHORA encima de la cabecera (solo en el inicio). */
-  nowBar?: boolean;
 }
 
-const { lang, page, alt, nowBar = false } = Astro.props;
+const { lang, page, alt } = Astro.props;
 const t = ui[lang];
 const pages: PageId[] = ['home', 'projects', 'journey', 'contact'];
-const items = pages.map((id, i) => ({
+const items = pages.map((id) => ({
   id,
   url: pageUrl(lang, id),
   label: t.nav[id],
-  num: String(i + 1).padStart(2, '0'),
   current: id === page,
 }));
 ---
-
-{
-  /* Franja AHORA: hija directa del body para que se quede fija arriba al hacer scroll. */
-  nowBar && (
-    <aside class="now-bar" aria-label={t.now}>
-      <p class="wrap now-text">
-        <span class="now-tag">
-          <span class="dot blink" aria-hidden="true" />
-          <span class="label">{t.now}</span>
-        </span>
-        <span>{tr(profile.now.line, lang)}</span>
-      </p>
-    </aside>
-  )
-}
 
 <div class="site-top">
 
@@ -46,7 +28,7 @@ const items = pages.map((id, i) => ({
       <BrandMark />
       <span class="brand-name">{profile.nick}</span>
       <span class="brand-sep" aria-hidden="true"></span>
-      <span class="brand-desc">{t.brandDesc}</span>
+      <span class="brand-desc">{profile.name}</span>
     </a>
     <div class="hdr-right">
       <nav class="hdr-nav" aria-label={t.navLabel}>
@@ -69,7 +51,7 @@ const items = pages.map((id, i) => ({
       <BrandMark />
       <span class="brand-name">{profile.nick}</span>
       <span class="brand-sep" aria-hidden="true"></span>
-      <span class="brand-desc">{t.brandDesc}</span>
+      <span class="brand-desc">{profile.name}</span>
     </a>
     <button class="menu-close" type="button" data-menu-close>
       {t.close}
@@ -80,11 +62,9 @@ const items = pages.map((id, i) => ({
   </div>
   <nav class="menu-nav wrap" aria-label={t.navLabel}>
     {
-      items.map((i, n) => (
-        <a href={i.url} aria-current={i.current ? 'page' : undefined} class="rise" style={`animation-delay: ${(0.04 + n * 0.05).toFixed(2)}s`}>
-          <span class="menu-num">{i.num}</span>
-          <span class="menu-label">{i.label}</span>
-          {i.current && <span class="menu-current" aria-hidden="true" />}
+      items.map((i) => (
+        <a href={i.url} aria-current={i.current ? 'page' : undefined}>
+          {i.label}
         </a>
       ))
     }
@@ -103,7 +83,7 @@ const items = pages.map((id, i) => ({
   document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu?.showModal());
   document.querySelector('[data-menu-close]')?.addEventListener('click', () => menu?.close());
   // Si se agranda la ventana con el menú abierto, se cierra: en escritorio no existe.
-  matchMedia('(min-width: 641px)').addEventListener('change', (e) => {
+  matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
     if (e.matches) menu?.close();
   });
 </script>

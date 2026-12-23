@@ -4,20 +4,22 @@ import type { Localized } from '../lib/i18n';
 export const profile = {
   name: 'Aitor Pérez',
   nick: 'Tortillaa',
-  city: 'Barcelona',
+  /** Ubicación completa: sale en Contacto y en el pie. */
+  location: { es: 'Barcelona, España', en: 'Barcelona, Spain' } as Localized,
+  /** No sale en ninguna página: es la imagen al compartir un enlace de la web. */
   avatar: '/images/avatar.jpg',
-  role: 'Data Engineer · AI Engineer',
+  // `intro`, `openTo` y `skills` no salen ahora en ninguna página; se conservan por si vuelven.
+  /** Sale en el titular del inicio. Si cambia, revisar también los títulos y descripciones de `src/lib/i18n.ts`. */
+  role: 'Data Engineer',
   intro: {
     es: 'Uno software y análisis de datos para crear tecnología útil, desde Barcelona.',
     en: 'I bridge software and data analysis to build useful technology, from Barcelona.',
   } as Localized,
+  /** Lo que hago ahora: sale en el inicio. */
   now: {
-    main: 'Data Engineer · Foxize',
-    /** La franja AHORA de arriba del inicio. */
-    line: {
-      es: 'Data Engineer en Foxize · Máster en IA y Big Data en Monlau',
-      en: 'Data Engineer at Foxize · Master’s in AI & Big Data at Monlau',
-    } as Localized,
+    work: { es: 'Trabajando en Foxize', en: 'Working at Foxize' } as Localized,
+    study: { es: 'Estudiando en Monlau', en: 'Studying at Monlau' } as Localized,
+    degree: { es: 'Máster en IA y Big Data', en: 'Master’s in AI & Big Data' } as Localized,
   },
   openTo: {
     es: 'Proyectos de automatización con IA y de datos, construidos con tecnologías nuevas.',
@@ -29,7 +31,7 @@ export const profile = {
   },
 };
 
-/** Lo que sigo de cerca. Sale en «Conocimientos» del inicio y en su propio bloque de la trayectoria. */
+/** Lo que sigo de cerca. Sale al final de la línea de tiempo de la trayectoria. */
 export const interests: Localized[] = [
   { es: 'IA', en: 'AI' },
   { es: 'Big Data', en: 'Big Data' },
@@ -51,7 +53,7 @@ export const skills: { label: Localized; items: string | Localized }[] = [
 ];
 
 export const spokenLanguages: { name: Localized; level: Localized }[] = [
-  { name: { es: 'Español', en: 'Spanish' }, level: { es: 'Nativo', en: 'Native' } },
-  { name: { es: 'Catalán', en: 'Catalan' }, level: { es: 'Nativo', en: 'Native' } },
+  { name: { es: 'Español', en: 'Spanish' }, level: { es: 'nativo', en: 'native' } },
+  { name: { es: 'Catalán', en: 'Catalan' }, level: { es: 'nativo', en: 'native' } },
   { name: { es: 'Inglés', en: 'English' }, level: { es: 'First Certificate', en: 'First Certificate' } },
 ];

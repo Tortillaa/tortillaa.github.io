@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectTile from '../components/ProjectTile.astro';
-import { profile, skills, spokenLanguages } from '../data/profile';
-import { getProjects } from '../lib/projects';
-import { href, other, pageUrl, tr, ui, type Lang } from '../lib/i18n';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import { profile } from '../data/profile';
+import { other, pageUrl, tr, ui, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -11,86 +10,35 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang].home;
-const projects = await getProjects();
-const featured = projects.filter((p) => p.featured);
 ---
 
-<Base lang={lang} page="home" title={t.title} alt={pageUrl(other(lang), 'home')} nowBar>
-  <section class="wrap hero">
-    <div class="g12 md-stack hero-grid">
-      <div class="s8 hero-text rise">
-        <div class="hero-copy">
-          <span class="label">{profile.role}</span>
-          <h1 class="t-display">{profile.name}</h1>
-          <p class="t-lead muted hero-intro">{tr(profile.intro, lang)}</p>
-        </div>
-        <div class="actions m-col">
-          <a class="btn btn-primary" href={pageUrl(lang, 'projects')}>{t.ctaProjects}</a>
-          <a class="btn btn-secondary" href={pageUrl(lang, 'journey')}>{t.ctaJourney}</a>
-        </div>
-      </div>
-      <div class="s4 hero-media m-first rise" style="animation-delay: 0.1s">
-        <img class="photo hero-photo" src={href(profile.avatar)} alt={profile.name} width="360" height="360" />
-      </div>
+<Base lang={lang} page="home" title={t.title} alt={pageUrl(other(lang), 'home')}>
+  <section class="wrap say say-full">
+    <div class="t-display say-lines">
+      <h1>{t.iam} {profile.name}, {profile.role}</h1>
+      <p>
+        {t.see} <a class="say-link" href={pageUrl(lang, 'projects')}>{t.projects}</a>{' '}
+        {t.or} <a class="say-link" href={pageUrl(lang, 'journey')}>{t.journey}</a>
+      </p>
     </div>
+    <ul class="tags t-lead">
+      <li class="tag tag-live">
+        <span class="dot blink" aria-hidden="true"></span>
+        <span>{tr(profile.now.work, lang)}</span>
+      </li>
+      <li class="tag">
+        <span>{tr(profile.now.study, lang)}</span>
+        <span class="tag-more">{tr(profile.now.degree, lang)}</span>
+      </li>
+    </ul>
   </section>
-
-  <section class="wrap section" aria-labelledby="featured-title">
-    <div class="sec-head">
-      <h2 class="t-h2" id="featured-title">{t.featured}</h2>
-      <a class="link t-small link-tap" href={pageUrl(lang, 'projects')}>{t.seeAll} →</a>
-    </div>
-    <div class="g12 tiles">
-      {featured.map((project, i) => <ProjectTile project={project} lang={lang} index={i} />)}
-    </div>
-  </section>
-
-  <section class="wrap section" aria-labelledby="skills-title">
-    <div class="sec-head">
-      <h2 class="t-h2" id="skills-title">{t.skillsTitle}</h2>
-    </div>
-    <div class="g12 md-stack">
-      <div class="s8 kv-block">
-        <h3 class="label">{t.stack}</h3>
-        <dl class="kv">
-          {
-            skills.map((s) => (
-              <div class="kv-row kv-skill">
-                <dt class="t-small muted">{s.label[lang]}</dt>
-                <dd class="t-body">{tr(s.items, lang)}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-      <div class="s4 kv-block">
-        <h3 class="label">{t.languages}</h3>
-        <dl class="kv">
-          {
-            spokenLanguages.map((l) => (
-              <div class="kv-row kv-pair">
-                <dt class="t-body">{l.name[lang]}</dt>
-                <dd class="t-small muted">{l.level[lang]}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta on-dark" aria-labelledby="cta-title">
-    <div class="wrap cta-inner">
-      <div class="g12 md-stack cta-grid">
-        <div class="s8 cta-copy">
-          <h2 class="t-display" id="cta-title">{t.ctaTitle}</h2>
-          <p class="t-lead cta-text">{t.ctaText}</p>
-        </div>
-        <div class="s4 actions cta-actions m-col">
-          <a class="btn btn-primary" href={profile.links.linkedin.url} target="_blank" rel="noopener noreferrer">{t.ctaLinkedin}</a>
-          <a class="btn btn-secondary" href={pageUrl(lang, 'contact')}>{t.ctaMore}</a>
-        </div>
-      </div>
-    </div>
+  <FeaturedProjects lang={lang} />
+  <section class="wrap section stack" aria-labelledby="stack-title">
+    <h2 class="stack-line" id="stack-title">{t.stack}</h2>
+    <p class="stack-line muted">{t.stackHow}</p>
+    <p class="t-lead muted">
+      {t.stackMore}{' '}
+      <a class="link stack-link" href={profile.links.github.url} target="_blank" rel="noopener noreferrer">{profile.links.github.label}<span class="say-arrow" aria-hidden="true">↗</span></a>
+    </p>
   </section>
 </Base>

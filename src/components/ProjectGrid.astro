@@ -1,0 +1,20 @@
+---
+import ProjectTile from './ProjectTile.astro';
+import type { Project } from '../lib/projects';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  projects: Project[];
+  lang: Lang;
+  /** Nivel del título de cada proyecto según la página. */
+  heading: 'h2' | 'h3';
+  /** Las primeras portadas se ven al entrar: se cargan sin esperar. */
+  eager?: boolean;
+}
+
+const { projects, lang, heading, eager = false } = Astro.props;
+---
+
+<div class="pgrid">
+  {projects.map((project, i) => <ProjectTile project={project} lang={lang} heading={heading} eager={eager && i < 2} />)}
+</div>

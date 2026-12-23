@@ -1,35 +1,31 @@
 ---
 import type { Project } from '../lib/projects';
-import { tagLabels } from '../data/chapters';
 import { defaultCover } from '../data/projects';
-import { href, projectUrl, type Lang } from '../lib/i18n';
+import { href, projectUrl, tr, type Lang } from '../lib/i18n';
 import { imageSrc } from '../lib/images';
 
 interface Props {
   project: Project;
   lang: Lang;
-  /** Posición en la rejilla, para escalonar la entrada. */
-  index?: number;
+  /** Nivel del título según la página. */
+  heading: 'h2' | 'h3';
+  eager?: boolean;
 }
 
-const { project, lang, index = 0 } = Astro.props;
-const area = project.tags.map((tag) => tagLabels[tag][lang]).join(' · ');
-const summary = project.summary[lang];
-// La portada es la primera captura; sin capturas, la imagen por defecto (decorativa).
+const { project, lang, heading: Heading, eager = false } = Astro.props;
+const page = projectUrl(lang, project.slug);
 const first = project.images?.[0];
-const cover = { src: first ? await imageSrc(first.src) : href(defaultCover), alt: first ? first.alt[lang] : '' };
+const cover = first ? await imageSrc(tr(first.src, lang)) : href(defaultCover);
+const summary = project.summary[lang];
 ---
 
-<a class="tile rise" href={projectUrl(lang, project.slug)} style={`animation-delay: ${(0.15 + index * 0.08).toFixed(2)}s`}>
-  <div class="cover" style={`view-transition-name: cover-${project.slug}`}>
-    <img class="cover-img" src={cover.src} alt={cover.alt} width="1200" height="900" loading="lazy" decoding="async" />
-  </div>
-  <div class="tile-body">
-    <div class="tile-head">
-      <h3 class="t-h3 tile-name">{project.repo}</h3>
-      {area && <span class="label">{area}</span>}
+{/* Portada y nombre llevan a la ficha; para teclado y lector de pantalla solo cuenta el nombre. */}
+<article class="pgrid-tile">
+  <a class="pgrid-cover" href={page} aria-hidden="true" tabindex="-1">
+    <div class="cover" style={`view-transition-name: cover-${project.slug}`}>
+      <img class="cover-img" src={cover} alt="" width="1200" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
     </div>
-    {summary && <p class="t-body muted tile-desc">{summary}</p>}
-    {project.stack && <span class="mono-s muted">{project.stack}</span>}
-  </div>
-</a>
+  </a>
+  <Heading class="t-h3"><a class="pgrid-name" href={page}>{project.repo}</a></Heading>
+  {summary && <p class="t-body muted">{summary}</p>}
+</article>

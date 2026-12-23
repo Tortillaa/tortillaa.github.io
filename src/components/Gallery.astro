@@ -1,7 +1,7 @@
 ---
 import type { Project } from '../lib/projects';
 import { defaultCover } from '../data/projects';
-import { href, ui, type Lang } from '../lib/i18n';
+import { href, tr, ui, type Lang } from '../lib/i18n';
 import { imageSrc } from '../lib/images';
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
 
 const { project, lang } = Astro.props;
 const t = ui[lang].project;
-const images = await Promise.all((project.images ?? []).map(async (img) => ({ ...img, src: await imageSrc(img.src) })));
+const images = await Promise.all((project.images ?? []).map(async (img) => ({ ...img, src: await imageSrc(tr(img.src, lang)) })));
 ---
 
 {
@@ -42,16 +42,8 @@ const images = await Promise.all((project.images ?? []).map(async (img) => ({ ..
             1 / {images.length}
           </span>
           <div class="gallery-btns">
-            <button class="icon-btn" type="button" aria-label={t.prev} data-prev>
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M10 3L5 8l5 5" />
-              </svg>
-            </button>
-            <button class="icon-btn" type="button" aria-label={t.next} data-next>
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M6 3l5 5-5 5" />
-              </svg>
-            </button>
+            <button class="link t-small link-tap text-btn" type="button" data-prev>{t.prev}</button>
+            <button class="link t-small link-tap text-btn" type="button" data-next>{t.next}</button>
           </div>
         </div>
       )}
