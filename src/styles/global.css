@@ -1131,6 +1131,12 @@ html:has(.pview[open]) {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
+  /* Con los proyectos en una columna, el aire solo no basta para separar el stack */
+  .stack::before {
+    content: '';
+    margin-bottom: 40px; /* + 24px de gap = 64px, igual que por encima */
+    border-top: 1px solid var(--line);
+  }
   .pview-cover {
     width: 100%;
   }
