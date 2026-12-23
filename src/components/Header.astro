@@ -63,8 +63,8 @@ const items = pages.map((id, i) => ({
   </div>
   <nav class="menu-nav wrap" aria-label={t.navLabel}>
     {
-      items.map((i, n) => (
-        <a href={i.url} aria-current={i.current ? 'page' : undefined} class="rise" style={`animation-delay: ${(0.04 + n * 0.05).toFixed(2)}s`}>
+      items.map((i) => (
+        <a href={i.url} aria-current={i.current ? 'page' : undefined}>
           <span class="menu-num">{i.num}</span>
           <span class="menu-label">{i.label}</span>
           {i.current && <span class="menu-current" aria-hidden="true" />}

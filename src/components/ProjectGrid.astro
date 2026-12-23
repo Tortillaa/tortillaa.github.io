@@ -29,9 +29,7 @@ const items = await Promise.all(
 <div class="pgrid">
   {
     projects.map((project, i) => (
-      <div class="rise" style={`animation-delay: ${(i * 0.08).toFixed(2)}s`}>
-        <ProjectTile project={project} lang={lang} heading="h2" expand eager={i < 2} />
-      </div>
+      <ProjectTile project={project} lang={lang} heading="h2" expand eager={i < 2} />
     ))
   }
 </div>
@@ -75,15 +73,18 @@ const items = await Promise.all(
   const tiles = [...document.querySelectorAll<HTMLAnchorElement>('[data-tile]')];
   const panels = [...view.querySelectorAll<HTMLElement>('[data-panel]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  // Mismos valores que `--move` y `--ease` en global.css.
+  const duration = 350;
   const easing = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
   const coverOf = (el: HTMLElement) => el.querySelector<HTMLElement>('[data-cover]')!;
   const names = tiles.map((tile) => coverOf(tile).style.viewTransitionName);
   let current = 0;
   let closing = false;
 
-  // El nombre de la transición hacia la ficha solo puede tenerlo una de las dos portadas.
+  // Solo hay una portada: con la vista abierta, la de la casilla se oculta y cede su nombre de transición.
   const nameCover = (i: number, open: boolean) => {
     coverOf(tiles[i]).style.viewTransitionName = open ? 'none' : names[i];
+    coverOf(tiles[i]).style.visibility = open ? 'hidden' : '';
     coverOf(panels[i]).style.viewTransitionName = open ? names[i] : 'none';
   };
 
@@ -106,8 +107,8 @@ const items = await Promise.all(
     view.showModal();
     view.scrollTop = 0;
     if (reduce.matches || !animate) return;
-    coverOf(panels[current]).animate([{ transform: fromTile() }, { transform: 'none' }], { duration: 420, easing });
-    veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing });
+    coverOf(panels[current]).animate([{ transform: fromTile() }, { transform: 'none' }], { duration, easing });
+    veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration, easing });
   };
 
   const close = async () => {
@@ -118,12 +119,14 @@ const items = await Promise.all(
     }
     closing = true;
     view.classList.add('is-closing');
-    const options: KeyframeAnimationOptions = { duration: 320, easing, fill: 'forwards' };
+    const options: KeyframeAnimationOptions = { duration, easing, fill: 'forwards' };
     const animations = [
       coverOf(panels[current]).animate([{ transform: 'none' }, { transform: fromTile() }], options),
       veil.animate([{ opacity: 1 }, { opacity: 0 }], options),
     ];
     await Promise.allSettled(animations.map((a) => a.finished));
+    // Antes de cerrar, para que no haya un fotograma sin portada.
+    nameCover(current, false);
     view.close();
     animations.forEach((a) => a.cancel());
     view.classList.remove('is-closing');

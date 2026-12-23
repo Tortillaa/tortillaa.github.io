@@ -24,7 +24,10 @@
   --margin: 48px;
   --gutter: 24px;
   --maxw: 1440px;
+  /* Movimiento: solo se mueve lo que responde a una acción o explica de dónde viene algo */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 0.2s; /* respuestas y fundidos */
+  --move: 0.35s; /* desplazamientos */
 
   color-scheme: light;
 }
@@ -219,9 +222,9 @@ ol {
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+    background-color var(--fast) ease,
+    color var(--fast) ease,
+    border-color var(--fast) ease;
 }
 .btn-primary {
   background: var(--ink);
@@ -246,7 +249,7 @@ ol {
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   text-decoration-color: #bdbdbd;
-  transition: text-decoration-color 0.2s ease;
+  transition: text-decoration-color var(--fast) ease;
 }
 .link:hover {
   text-decoration-color: var(--ink);
@@ -320,7 +323,7 @@ ol {
   font-weight: 500;
   text-decoration: none;
   color: var(--muted);
-  transition: color 0.2s ease;
+  transition: color var(--fast) ease;
 }
 .nav-a:hover,
 .nav-a[aria-current='page'] {
@@ -351,8 +354,8 @@ ol {
   padding: 8px 10px;
   color: var(--muted);
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+    background-color var(--fast) ease,
+    color var(--fast) ease;
 }
 .lang-toggle .opt.is-on {
   background: var(--ink);
@@ -398,6 +401,7 @@ ol {
 .menu[open] {
   display: flex;
   flex-direction: column;
+  animation: fade var(--fast) ease;
 }
 .menu::backdrop {
   background: var(--paper);
@@ -483,7 +487,7 @@ ol {
 /* ═════════════ Inicio y Contacto ═════════════ */
 .photo {
   filter: grayscale(1) contrast(1.05);
-  transition: filter 0.6s ease;
+  transition: filter var(--fast) ease;
 }
 .photo:hover {
   filter: none;
@@ -526,7 +530,7 @@ main:has(> .say) {
   text-underline-offset: 10px;
   /* El subrayado es lo único que distingue el enlace: necesita contraste (≥ 3:1) */
   text-decoration-color: var(--muted);
-  transition: text-decoration-color 0.2s ease;
+  transition: text-decoration-color var(--fast) ease;
 }
 .say-link:hover {
   text-decoration-color: var(--ink);
@@ -534,7 +538,7 @@ main:has(> .say) {
 .say-arrow {
   display: inline-block;
   margin-left: 0.1em;
-  transition: transform 0.25s ease;
+  transition: transform var(--fast) ease;
 }
 .say-link:hover .say-arrow {
   transform: translate(4px, -4px);
@@ -589,13 +593,12 @@ main:has(> .say) {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition: background-color 0.3s ease;
 }
 .cover-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s var(--ease);
+  transition: transform var(--fast) ease;
 }
 
 /* ═════════════ Proyectos: rejilla de 2 columnas y vista ampliada ═════════════ */
@@ -630,8 +633,10 @@ main:has(> .say) {
 .pgrid-tile .t-h3 {
   overflow-wrap: anywhere;
 }
-.pgrid-tile:hover .cover-img {
-  transform: scale(1.03);
+@media (hover: hover) {
+  .pgrid-cover:hover .cover-img {
+    transform: scale(1.03);
+  }
 }
 /* Destacados del inicio: enlazan directamente a la ficha */
 .featured {
@@ -708,8 +713,9 @@ html:has(.pview[open]) {
   align-items: flex-start;
   gap: 12px;
 }
-.pview-info > * {
-  animation: rise 0.4s var(--ease) both;
+/* El texto y el botón entran cuando la portada ya está llegando a su sitio */
+:is(.pview-info, .pview-bar) {
+  animation: fade var(--fast) ease 0.25s both;
 }
 .pview-actions {
   margin-top: 12px;
@@ -924,18 +930,10 @@ html:has(.pview[open]) {
 }
 
 /* ═════════════ Movimiento ═════════════ */
-@keyframes rise {
+@keyframes fade {
   from {
     opacity: 0;
-    transform: translateY(16px);
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.rise {
-  animation: rise 0.6s var(--ease) both;
 }
 
 @keyframes live {
@@ -952,18 +950,17 @@ html:has(.pview[open]) {
   animation: live 1.6s ease-in-out 3;
 }
 
-/* Trayectoria: cada etapa aparece al llegar a ella */
-@supports (animation-timeline: view()) {
-  .tl-ev:not(.tl-gap) .tl-content {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 40%;
-  }
-}
-
 /* Transiciones suaves entre páginas: la portada viaja de la rejilla a la ficha */
 @view-transition {
   navigation: auto;
+}
+::view-transition-group(*) {
+  animation-duration: var(--move);
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--fast);
 }
 
 /* ═════════════ Tableta (≤ 1024 px): las parejas de columnas se apilan ═════════════ */

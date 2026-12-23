@@ -20,7 +20,7 @@ const languages = new Intl.ListFormat(lang === 'es' ? 'es-ES' : 'en-GB').format(
 ---
 
 <Base lang={lang} page="contact" title={t.title} alt={pageUrl(other(lang), 'contact')}>
-  <section class="wrap say rise">
+  <section class="wrap say">
     <div class="t-display say-lines">
       {
         lines.map(({ text, link, Tag }) => (

@@ -32,11 +32,11 @@ const updated = project.pushedAt
     <a class="link t-small link-tap" href={pageUrl(lang, 'projects')}>{t.back}</a>
 
     <div class="g12 md-stack project-grid">
-      <div class="s7 rise">
+      <div class="s7">
         <Gallery project={project} lang={lang} />
       </div>
 
-      <div class="s5 project-info rise" style="animation-delay: 0.1s">
+      <div class="s5 project-info">
         <div class="project-head">
           <span class="label">{t.eyebrow} {String(index + 1).padStart(2, '0')}{area && ` · ${area}`}</span>
           <h1 class="t-h1">{project.repo}</h1>
