@@ -6,7 +6,7 @@ The portfolio of Aitor Pérez, Data Engineer in Barcelona. My public GitHub repo
 
 ## Stack
 
-- **Astro**: a static site with no client-side framework. The only JavaScript is a few small scripts: the project viewer, the image gallery and the mobile menu.
+- **Astro**: a static site with no client-side framework. The only JavaScript is two small scripts: the image gallery and the mobile menu.
 - **Hand-written CSS**: a minimalist grid, `@keyframes` animations and page transitions built on View Transitions. It honours the "reduce motion" setting.
 - **GitHub Pages**, deployed by GitHub Actions on every push to `main`.
 

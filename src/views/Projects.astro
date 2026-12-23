@@ -17,7 +17,7 @@ const projects = await getProjects();
 <Base lang={lang} page="projects" title={t.title} alt={pageUrl(other(lang), 'projects')}>
   <section class="wrap section page-top">
     <h1 class="sr-only">{t.heading}</h1>
-    <ProjectGrid projects={projects} lang={lang} />
+    <ProjectGrid projects={projects} lang={lang} heading="h2" eager />
     <p class="t-small muted projects-note">
       {t.lead} <a class="link" href={profile.links.github.url} target="_blank" rel="noopener noreferrer">{t.github}</a>
     </p>

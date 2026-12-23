@@ -119,9 +119,7 @@ ol {
   column-gap: var(--gutter);
   row-gap: 48px;
 }
-.s5 { grid-column: span 5; }
 .s6 { grid-column: span 6; }
-.s7 { grid-column: span 7; }
 
 /* ═════════════ Tipo: siete tamaños, nada más ═════════════ */
 .t-display {
@@ -172,11 +170,6 @@ ol {
   color: var(--muted);
 }
 /* Monoespaciada solo para datos */
-.mono {
-  font-family: var(--mono);
-  font-size: 14px;
-  line-height: 1.5;
-}
 .mono-s {
   font-family: var(--mono);
   font-size: 12px;
@@ -598,24 +591,6 @@ main:has(> .say) {
   background: var(--ink);
 }
 
-/* Tabla de datos (ficha de proyecto) */
-.kv {
-  border-top: 1px solid var(--line);
-}
-.kv-row {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-}
-.kv-pair {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-}
-.kv-pair dd {
-  text-align: right;
-}
-
 /* ═════════════ Portadas ═════════════ */
 .cover {
   aspect-ratio: 4 / 3;
@@ -632,7 +607,7 @@ main:has(> .say) {
   transition: transform var(--fast) ease;
 }
 
-/* ═════════════ Proyectos: rejilla de 2 columnas y vista ampliada ═════════════ */
+/* ═════════════ Proyectos: rejilla de 2 columnas ═════════════ */
 .page-top {
   padding-top: 48px;
 }
@@ -707,98 +682,6 @@ main:has(> .say) {
   border-top: 1px solid var(--line);
 }
 
-html:has(.pview[open]) {
-  overflow: hidden;
-}
-.pview {
-  width: 100%;
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  overflow: hidden auto;
-}
-.pview::backdrop {
-  background: none;
-}
-.pview-veil {
-  position: fixed;
-  inset: 0;
-  background: var(--paper);
-}
-.pview-inner {
-  position: relative;
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-.pview-bar {
-  min-height: 72px;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-.pview-body {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-bottom: 48px;
-}
-.pview-panel {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
-}
-/* Nunca más pequeña que en la rejilla, donde cada casilla ocupa algo menos del 50 % */
-.pview-cover {
-  flex: none;
-  width: min(100%, 800px, max(50%, calc((100dvh - 420px) * 4 / 3)));
-  transform-origin: 0 0;
-}
-.pview-info {
-  width: 100%;
-  max-width: 800px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-}
-/* El texto y el botón entran cuando la portada ya está llegando a su sitio */
-:is(.pview-info, .pview-bar) {
-  animation: fade var(--fast) ease 0.25s both;
-}
-.pview-actions {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-/* Con ancho de sobra, portada y texto van en paralelo: la altura no obliga a encoger la portada */
-@media (min-width: 900px), (min-width: 740px) and (orientation: landscape) {
-  .pview-panel {
-    flex-direction: row;
-    justify-content: center;
-    gap: 48px;
-  }
-  .pview-cover {
-    width: min(100% - 328px, max(50%, calc((100dvh - 120px) * 4 / 3)));
-  }
-  .pview-info {
-    flex: 0 1 400px;
-    min-width: 0;
-  }
-}
-.pview.is-closing :is(.pview-info, .pview-bar) {
-  visibility: hidden;
-}
-
 /* ═════════════ Ficha de proyecto ═════════════ */
 /* Diapositivas de la ficha */
 .gallery {
@@ -840,32 +723,78 @@ html:has(.pview[open]) {
 }
 
 .project {
-  padding-top: 32px;
+  padding-top: 24px;
   padding-bottom: 96px;
 }
-.project-grid {
-  margin-top: 32px;
-  align-items: start;
+.project-back {
+  display: inline-block;
 }
-.project-info {
+.project-top {
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
   gap: 32px;
 }
-.project-head {
+.project-info {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  align-items: flex-start;
+  gap: 12px;
 }
-.project-info > .btn {
-  width: 100%;
+.project-info .t-h1 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
-.why {
+.project-info .btn {
+  margin-top: 12px;
+}
+/* Con ancho de sobra van en paralelo, y la portada no pasa del alto de la pantalla */
+@media (min-width: 900px) {
+  .project-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+  }
+  .project-cover {
+    flex: none;
+    width: clamp(50%, calc((100svh - 190px) * 4 / 3), 60%);
+  }
+  .project-info {
+    flex: 1;
+    min-width: 0;
+  }
+}
+.project-sections {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px var(--gutter);
+}
+/* Con cuatro bloques, dos y dos: en tres columnas quedaría uno suelto */
+@media (min-width: 641px) {
+  .project-sections:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+}
+.project-section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  border-top: 1px solid var(--ink);
+  gap: 12px;
   padding-top: 16px;
+  border-top: 1px solid var(--ink);
+}
+.project-note {
+  margin-top: 48px;
+  padding: 20px 24px;
+  background: var(--surface);
+}
+.project-note-link {
+  white-space: nowrap;
+}
+.project-note strong {
+  font-weight: 500;
+  color: var(--ink);
 }
 
 /* ═════════════ Trayectoria: dos líneas en paralelo ═════════════ */
@@ -1020,13 +949,6 @@ html:has(.pview[open]) {
   animation-duration: var(--fast);
 }
 
-/* ═════════════ Tableta (≤ 1024 px): las parejas de columnas se apilan ═════════════ */
-@media (max-width: 1024px) {
-  .md-stack > * {
-    grid-column: 1 / -1 !important;
-  }
-}
-
 /* ═════════════ Cabecera compacta (≤ 767 px): por debajo, el menú completo no cabe ═════════════ */
 @media (max-width: 767px) {
   .hdr-nav,
@@ -1127,6 +1049,16 @@ html:has(.pview[open]) {
   .page-top {
     padding-top: 24px;
   }
+  .project {
+    padding-bottom: 64px;
+  }
+  .project-sections {
+    margin-top: 64px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-section {
+    gap: 8px;
+  }
   .pgrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
@@ -1136,9 +1068,6 @@ html:has(.pview[open]) {
     content: '';
     margin-bottom: 40px; /* + 24px de gap = 64px, igual que por encima */
     border-top: 1px solid var(--line);
-  }
-  .pview-cover {
-    width: 100%;
   }
 }
 

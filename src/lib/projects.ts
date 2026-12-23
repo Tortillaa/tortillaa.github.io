@@ -86,11 +86,8 @@ export function getProjects(): Promise<Project[]> {
       .map((r) => ({
         slug: r.name.toLowerCase(),
         repo: r.name,
-        tags: [],
         stack: r.language ?? '',
         summary: { es: r.description ?? '', en: r.description ?? '' },
-        description: { es: r.description ?? '', en: r.description ?? '' },
-        facts: r.language ? [{ label: { es: 'Lenguaje', en: 'Language' }, value: r.language }] : [],
         url: r.html_url,
         pushedAt: r.pushed_at,
       }));

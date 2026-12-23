@@ -1,5 +1,5 @@
 ---
-import ProjectTile from './ProjectTile.astro';
+import ProjectGrid from './ProjectGrid.astro';
 import { pageUrl, ui, type Lang } from '../lib/i18n';
 import { getProjects } from '../lib/projects';
 
@@ -17,7 +17,5 @@ const projects = (await getProjects()).filter((p) => p.featured);
     <h2 class="t-h2" id="featured-title">{t.featured}</h2>
     <a class="link link-tap" href={pageUrl(lang, 'projects')} aria-label={t.allLabel}>{t.all}</a>
   </div>
-  <div class="pgrid">
-    {projects.map((project) => <ProjectTile project={project} lang={lang} heading="h3" />)}
-  </div>
+  <ProjectGrid projects={projects} lang={lang} heading="h3" />
 </section>
