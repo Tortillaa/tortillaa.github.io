@@ -961,7 +961,7 @@ html:has(.pview[open]) {
     opacity: 0.15;
   }
 }
-/* Solo parpadea el punto de «Ahora en Foxize», en el inicio: como el piloto de una cámara grabando */
+/* Solo parpadea el punto de «Trabajando en Foxize», en el inicio: como el piloto de una cámara grabando */
 .blink {
   animation: live 1.6s ease-in-out infinite;
 }
