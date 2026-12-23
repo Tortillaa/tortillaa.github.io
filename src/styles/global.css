@@ -6,7 +6,7 @@
    Color    tinta #111 · secundario #6B6B6B · línea #E5E5E5 · superficie #F4F4F4
             rojo #D91E18 solo para lo que está en directo (el punto AHORA)
    Reglas   mayúsculas solo en etiquetas · sin flechas, salvo en
-            LinkedIn y GitHub de Contacto · todo recto salvo los puntos
+            los enlaces a LinkedIn y GitHub · todo recto salvo los puntos
    ═══════════════════════════════════════════════════════════════════ */
 
 /* ═════════════ Tokens ═════════════ */
@@ -541,7 +541,8 @@ main:has(> .say) {
   margin-left: 0.1em;
   transition: transform var(--fast) ease;
 }
-.say-link:hover .say-arrow {
+.say-link:hover .say-arrow,
+.stack-link:hover .say-arrow {
   transform: translate(4px, -4px);
 }
 /* Datos con icono */
@@ -679,6 +680,26 @@ main:has(> .say) {
 }
 .featured-head .link {
   flex: none;
+}
+/* Stack: habla como la frase del inicio, un escalón más pequeño */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.stack-line {
+  max-width: 20em;
+  font-size: clamp(32px, 4.2vw, 56px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.stack .t-lead {
+  margin-top: 8px;
+}
+.stack-link {
+  white-space: nowrap;
 }
 .projects-note {
   margin-top: 64px;

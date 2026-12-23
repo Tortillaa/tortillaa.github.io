@@ -42,6 +42,10 @@ export const ui = {
       featured: 'Proyectos destacados',
       all: 'Ver todos',
       allLabel: 'Ver todos los proyectos',
+      stack: 'Trabajo con Python y SQL para montar procesos ETL',
+      // \u2060 evita que «Spec-Driven» se parta por el guion.
+      stackHow: 'Utilizo agentes de IA y Spec-\u2060Driven Development',
+      stackMore: 'Hay más: mi perfil técnico completo está en',
     },
     projects: {
       title: 'Proyectos · Aitor Pérez',
@@ -100,6 +104,9 @@ export const ui = {
       featured: 'Featured projects',
       all: 'See all',
       allLabel: 'See all projects',
+      stack: 'I work with Python and SQL to build ETL processes',
+      stackHow: 'I use AI agents and Spec-\u2060Driven Development',
+      stackMore: 'There’s more: my full technical profile is on',
     },
     projects: {
       title: 'Projects · Aitor Pérez',

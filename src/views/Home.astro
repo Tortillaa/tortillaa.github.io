@@ -33,4 +33,12 @@ const t = ui[lang].home;
     </ul>
   </section>
   <FeaturedProjects lang={lang} />
+  <section class="wrap section stack" aria-labelledby="stack-title">
+    <h2 class="stack-line" id="stack-title">{t.stack}</h2>
+    <p class="stack-line muted">{t.stackHow}</p>
+    <p class="t-lead muted">
+      {t.stackMore}{' '}
+      <a class="link stack-link" href={profile.links.github.url} target="_blank" rel="noopener noreferrer">{profile.links.github.label}<span class="say-arrow" aria-hidden="true">↗</span></a>
+    </p>
+  </section>
 </Base>
