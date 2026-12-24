@@ -88,8 +88,8 @@ export const projectMeta: ProjectMeta[] = [
     ],
     stack: 'Astro · GitHub Pages',
     summary: {
-      es: 'Esta web: diseñada desde cero, construida con Astro y publicada en GitHub Pages.',
-      en: 'This site: designed from scratch, built with Astro and published on GitHub Pages.',
+      es: 'Esta web: creada con Claude a partir de un design book hecho en Artifacts.',
+      en: 'This site: created with Claude from a design book made in Artifacts.',
     },
     sections: [
       {
@@ -102,8 +102,8 @@ export const projectMeta: ProjectMeta[] = [
       {
         title: { es: 'Cómo está hecha', en: 'How it’s built' },
         text: {
-          es: 'Con Astro y CSS escrito a mano, sin frameworks en el navegador. Cada cambio en main se publica solo en GitHub Pages.',
-          en: 'With Astro and hand-written CSS, and no frameworks in the browser. Every change to main is published to GitHub Pages automatically.',
+          es: 'Primero hice un design book en Artifacts, con el diseño de cada página, y a partir de él se creó la web con Claude. Usa Astro y CSS, y se publica en GitHub Pages.',
+          en: 'I started with a design book in Artifacts, covering the design of every page, and the site was created from it with Claude. It uses Astro and CSS, and is published on GitHub Pages.',
         },
       },
       {
