@@ -4,10 +4,12 @@
 
 The portfolio of Aitor Pérez, Data Engineer in Barcelona. My public GitHub repos take centre stage, and a separate page tells the story behind them as two parallel timelines: education and work. Available in Spanish and English.
 
+Created with Claude, from a design book made in Artifacts.
+
 ## Stack
 
 - **Astro**: a static site with no client-side framework. The only JavaScript is two small scripts: the image gallery and the mobile menu.
-- **Hand-written CSS**: a minimalist grid, `@keyframes` animations and page transitions built on View Transitions. It honours the "reduce motion" setting.
+- **Plain CSS**, with no framework: a minimalist grid, `@keyframes` animations and page transitions built on View Transitions. It honours the "reduce motion" setting.
 - **GitHub Pages**, deployed by GitHub Actions on every push to `main`.
 
 ## Development
