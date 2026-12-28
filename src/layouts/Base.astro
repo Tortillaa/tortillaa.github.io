@@ -72,6 +72,8 @@ const ogImage = new URL(href(profile.avatar), site).href;
       document.addEventListener('pointerover', (e) => {
         const link = (e.target as Element).closest('a');
         if (e.pointerType !== 'mouse' || link?.origin !== location.origin || seen.has(link.pathname)) return;
+        // Solo páginas (acaban en barra), nunca archivos. Con el ahorro de datos activado, nada.
+        if (!link.pathname.endsWith('/') || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
         seen.add(link.pathname);
         fetch(link.pathname, { priority: 'low' }).catch(() => {});
       });
