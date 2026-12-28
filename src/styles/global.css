@@ -18,7 +18,7 @@
   --paper: #ffffff;
   --live: #d91e18;
 
-  --sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Inter Variable', Inter, 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --margin: 48px;
@@ -162,6 +162,7 @@ ol {
 }
 /* Mayúsculas solo aquí: etiquetas de metadatos */
 .label {
+  font-family: 'Inter Variable', Inter, 'Inter Fallback Caps', system-ui, sans-serif;
   font-size: 12px;
   line-height: 1.4;
   font-weight: 500;

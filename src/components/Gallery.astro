@@ -31,6 +31,7 @@ const images = await Promise.all((project.images ?? []).map(async (img) => ({ ..
               width="1200"
               height="900"
               loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : undefined}
               decoding="async"
             />
           </figure>

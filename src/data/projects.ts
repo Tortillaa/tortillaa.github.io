@@ -33,6 +33,9 @@ export interface ProjectMeta {
 // Las portadas de los proyectos van siempre en inglés, también en la web en español. Por eso factory, skills
 // y mcp usan una copia local traducida en vez de la de su repo. La de la propia web
 // es una captura del inicio, una por idioma: hay que rehacerla cuando cambie el diseño.
+// Van en webp sin pérdida (`npm run covers` convierte los PNG): con texto y colores planos pesan menos que
+// en avif o en webp con pérdida, y a 1200 px ya se ven nítidas en cualquier pantalla. Están en `public/` para
+// que su URL no lleve hash: un HTML cacheado (10 minutos) sigue encontrando la portada tras un despliegue.
 // Proyectos con ficha propia. Un repo público con el topic `portfolio` que no esté aquí
 // también aparece en la web, con su descripción de GitHub y una portada genérica.
 export const projectMeta: ProjectMeta[] = [
@@ -40,7 +43,7 @@ export const projectMeta: ProjectMeta[] = [
     slug: 'prz-factory',
     featured: true,
     repo: 'prz-factory',
-    images: [{ src: '/images/projects/prz-factory/cover.png', alt: { es: 'Portada de prz-factory', en: 'prz-factory cover' } }],
+    images: [{ src: '/images/projects/prz-factory/cover.webp', alt: { es: 'Portada de prz-factory', en: 'prz-factory cover' } }],
     stack: 'Node.js ≥22 · ESM · 0 deps',
     summary: {
       es: 'Meta-harness de uso personal para agentes de código, con un tablero kanban local sobre el que trabajan los agentes.',
@@ -82,7 +85,7 @@ export const projectMeta: ProjectMeta[] = [
     repo: 'tortillaa.github.io',
     images: [
       {
-        src: { es: '/images/projects/tortillaa-github-io/cover-es.png', en: '/images/projects/tortillaa-github-io/cover-en.png' },
+        src: { es: '/images/projects/tortillaa-github-io/cover-es.webp', en: '/images/projects/tortillaa-github-io/cover-en.webp' },
         alt: { es: 'Inicio de tortillaa.github.io', en: 'tortillaa.github.io home page' },
       },
     ],
@@ -118,7 +121,7 @@ export const projectMeta: ProjectMeta[] = [
   {
     slug: 'prz-skills',
     repo: 'prz-skills',
-    images: [{ src: '/images/projects/prz-skills/cover.png', alt: { es: 'Portada de prz-skills', en: 'prz-skills cover' } }],
+    images: [{ src: '/images/projects/prz-skills/cover.webp', alt: { es: 'Portada de prz-skills', en: 'prz-skills cover' } }],
     stack: 'Agent Skills · Markdown',
     summary: {
       es: 'Colección personal de skills para agentes de código, encadenadas en un flujo que va de la idea a la revisión.',
@@ -167,7 +170,7 @@ export const projectMeta: ProjectMeta[] = [
     slug: 'prz-mcp',
     featured: true,
     repo: 'prz-mcp',
-    images: [{ src: '/images/projects/prz-mcp/cover.png', alt: { es: 'Portada de prz-mcp', en: 'prz-mcp cover' } }],
+    images: [{ src: '/images/projects/prz-mcp/cover.webp', alt: { es: 'Portada de prz-mcp', en: 'prz-mcp cover' } }],
     stack: 'Python · DuckDB · MCP',
     summary: {
       es: 'Servidor MCP que deja que un agente de IA consulte ficheros Parquet y CSV con SQL de solo lectura.',
