@@ -10,9 +10,11 @@ interface Props {
   /** Nivel del título según la página. */
   heading: 'h2' | 'h3';
   eager?: boolean;
+  /** La imagen más grande de la primera pantalla: se descarga antes que las demás. */
+  priority?: boolean;
 }
 
-const { project, lang, heading: Heading, eager = false } = Astro.props;
+const { project, lang, heading: Heading, eager = false, priority = false } = Astro.props;
 const page = projectUrl(lang, project.slug);
 const first = project.images?.[0];
 const cover = first ? await imageSrc(tr(first.src, lang)) : href(defaultCover);
@@ -23,7 +25,16 @@ const summary = project.summary[lang];
 <article class="pgrid-tile">
   <a class="pgrid-cover" href={page} aria-hidden="true" tabindex="-1">
     <div class="cover" style={`view-transition-name: cover-${project.slug}`}>
-      <img class="cover-img" src={cover} alt="" width="1200" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img
+        class="cover-img"
+        src={cover}
+        alt=""
+        width="1200"
+        height="900"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+        decoding="async"
+      />
     </div>
   </a>
   <Heading class="t-h3"><a class="pgrid-name" href={page}>{project.repo}</a></Heading>

@@ -16,5 +16,5 @@ const { projects, lang, heading, eager = false } = Astro.props;
 ---
 
 <div class="pgrid">
-  {projects.map((project, i) => <ProjectTile project={project} lang={lang} heading={heading} eager={eager && i < 2} />)}
+  {projects.map((project, i) => <ProjectTile project={project} lang={lang} heading={heading} eager={eager && i < 2} priority={eager && i === 0} />)}
 </div>

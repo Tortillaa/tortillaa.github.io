@@ -1,7 +1,5 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
+import '../styles/fonts.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -67,5 +65,18 @@ const ogImage = new URL(href(profile.avatar), site).href;
       <slot />
     </main>
     <Footer lang={lang} page={page} />
+    <script>
+      // Al pasar el ratón por un enlace de la web se descarga ya su página (6 KB): el clic la encuentra en la
+      // caché del navegador. Solo con ratón: en el móvil no se gastan datos en páginas que quizá no se abran.
+      const seen = new Set([location.pathname]);
+      document.addEventListener('pointerover', (e) => {
+        const link = (e.target as Element).closest('a');
+        if (e.pointerType !== 'mouse' || link?.origin !== location.origin || seen.has(link.pathname)) return;
+        // Solo páginas (acaban en barra), nunca archivos. Con el ahorro de datos activado, nada.
+        if (!link.pathname.endsWith('/') || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+        seen.add(link.pathname);
+        fetch(link.pathname, { priority: 'low' }).catch(() => {});
+      });
+    </script>
   </body>
 </html>
